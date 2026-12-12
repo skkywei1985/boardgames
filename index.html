@@ -165,7 +165,7 @@
         </div>
 
         <!-- Hero Stats Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 shrink-0">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3 shrink-0">
           <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
             <div class="text-[11px] text-stone-300 font-medium">收錄精選</div>
             <div class="mt-0.5 text-xl sm:text-2xl font-serif font-bold text-white">
@@ -173,6 +173,21 @@
               <span class="text-xs font-sans font-normal text-stone-300 ml-0.5">款</span>
             </div>
           </div>
+          <button
+            id="statPlayedBtn"
+            type="button"
+            title="點擊切換只顯示有遊玩紀錄的桌遊"
+            class="text-left px-4 py-3 rounded-2xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/35 backdrop-blur-sm transition-all cursor-pointer group focus:outline-none focus:ring-2 focus:ring-amber-300/60"
+          >
+            <div class="flex items-center justify-between gap-1 text-[11px] text-amber-200 font-medium">
+              <span>玩過的桌遊</span>
+              <span id="statPlayedHint" class="text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-amber-100/90 group-hover:bg-white/20 transition-colors">篩選</span>
+            </div>
+            <div class="mt-0.5 text-xl sm:text-2xl font-serif font-bold text-amber-300">
+              <span id="statPlayedGames">--</span>
+              <span class="text-xs font-sans font-normal text-amber-100/80 ml-0.5">款</span>
+            </div>
+          </button>
           <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
             <div class="text-[11px] text-stone-300 font-medium">涵蓋年度</div>
             <div class="mt-0.5 text-xl sm:text-2xl font-serif font-bold text-amber-300">
@@ -186,7 +201,7 @@
               <span id="statTodayVisits">--</span>
             </div>
           </div>
-          <div class="px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+          <div class="col-span-2 sm:col-span-1 px-4 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
             <div class="text-[11px] text-stone-300 font-medium">總瀏覽人數</div>
             <div class="mt-0.5 text-xl sm:text-2xl font-serif font-bold text-white">
               <span id="statTotalVisits">--</span>
@@ -769,6 +784,7 @@
         games: [],
         updatedAt: null,
         mergedCount: 0,
+        apiPlayedCount: null,
         stats: { today: null, total: null },
 
         // Filters & View
@@ -779,6 +795,7 @@
         weightFilter: "all",
         selectedTag: "all",
         selectedMechanic: "all",
+        onlyPlayed: false,
         sortBy: "personalDesc",
 
         // Secret Dice 5-Tap Counter
@@ -916,6 +933,17 @@
         return rev;
       }
 
+      function isGamePlayed(game) {
+        if (!game) return false;
+        return Boolean(
+          (game.playDate && game.playDate.trim()) ||
+            (Array.isArray(game.playPhotos) && game.playPhotos.length > 0) ||
+            game.source === "playlog" ||
+            game.merged === true ||
+            game.played === true
+        );
+      }
+
       function normalizeGame(raw) {
         const tags = parseStringArray(raw.tags);
         const mechanics = parseStringArray(raw.mechanics);
@@ -959,6 +987,9 @@
           owned: Boolean(raw.owned),
           image: coverUrl,
           playPhotos: playPhotos,
+          source: (raw.source || "").trim(),
+          merged: Boolean(raw.merged),
+          played: Boolean(raw.played),
         };
       }
 
@@ -1000,6 +1031,14 @@
           state.games = rawList.map(normalizeGame);
           state.updatedAt = data.updatedAt || new Date().toISOString();
           state.mergedCount = Number(data.mergedCount || 0);
+
+          const rawPlayedCount =
+            data && data.playedCount !== undefined
+              ? data.playedCount
+              : data && data.stats && data.stats.playedCount !== undefined
+              ? data.stats.playedCount
+              : null;
+          state.apiPlayedCount = toNumOrNull(rawPlayedCount);
 
           if (data && data.stats) {
             state.stats.today =
@@ -1049,6 +1088,7 @@
           if (state.selectedTag !== "all" && !game.tags.includes(state.selectedTag)) return false;
           if (state.selectedMechanic !== "all" && !game.mechanics.includes(state.selectedMechanic))
             return false;
+          if (state.onlyPlayed && !isGamePlayed(game)) return false;
 
           if (!matchesPlayersFilter(game.players, state.playersFilter)) return false;
           if (!matchesWeightFilter(game.weight, state.weightFilter)) return false;
@@ -1099,7 +1139,8 @@
           state.playersFilter !== "all" ||
           state.weightFilter !== "all" ||
           state.selectedTag !== "all" ||
-          state.selectedMechanic !== "all"
+          state.selectedMechanic !== "all" ||
+          state.onlyPlayed
         );
       }
 
@@ -1110,19 +1151,43 @@
         state.weightFilter = "all";
         state.selectedTag = "all";
         state.selectedMechanic = "all";
+        state.onlyPlayed = false;
 
         if ($("searchInput")) $("searchInput").value = "";
         if ($("clearSearchBtn")) $("clearSearchBtn").classList.add("hidden");
         if ($("playersFilter")) $("playersFilter").value = "all";
         if ($("weightFilter")) $("weightFilter").value = "all";
 
+        updatePlayedStatCardUI();
         renderYearTabs();
         renderTaxonomyFilters();
         renderGames();
       }
+      function updatePlayedStatCardUI() {
+        const btn = $("statPlayedBtn");
+        const hint = $("statPlayedHint");
+        if (!btn) return;
+        if (state.onlyPlayed) {
+          btn.classList.add("ring-2", "ring-amber-300", "bg-amber-400/30");
+          btn.classList.remove("bg-amber-400/15");
+          if (hint) {
+            hint.textContent = "篩選中";
+            hint.className =
+              "text-[10px] px-1.5 py-0.5 rounded-full bg-amber-300 text-forest font-bold transition-colors";
+          }
+        } else {
+          btn.classList.remove("ring-2", "ring-amber-300", "bg-amber-400/30");
+          btn.classList.add("bg-amber-400/15");
+          if (hint) {
+            hint.textContent = "篩選";
+            hint.className =
+              "text-[10px] px-1.5 py-0.5 rounded-full bg-white/10 text-amber-100/90 group-hover:bg-white/20 transition-colors";
+          }
+        }
+      }
 
       /* -------------------------------------------------------
-         6. RENDERING UI
+         6. RENDERING UI STATES & SHOWCASE
       ------------------------------------------------------- */
       function renderLoadingState() {
         $("loadingSection").classList.remove("hidden");
@@ -1143,7 +1208,14 @@
         const distinctYears = new Set(
           state.games.filter((g) => !g.isClassic && g.year).map((g) => g.year)
         );
+        const computedPlayed = state.games.filter(isGamePlayed).length;
+        const displayPlayed =
+          state.apiPlayedCount !== null ? state.apiPlayedCount : computedPlayed;
+
         if ($("statTotalGames")) $("statTotalGames").textContent = state.games.length;
+        if ($("statPlayedGames")) {
+          $("statPlayedGames").textContent = Number(displayPlayed).toLocaleString();
+        }
         if ($("statTotalYears")) $("statTotalYears").textContent = distinctYears.size;
 
         const todayText =
@@ -1159,6 +1231,8 @@
         if ($("statTotalVisits")) $("statTotalVisits").textContent = totalText;
         if ($("footerTodayVisits")) $("footerTodayVisits").textContent = todayText;
         if ($("footerTotalVisits")) $("footerTotalVisits").textContent = totalText;
+
+        updatePlayedStatCardUI();
       }
 
       function updateAdminBar() {
@@ -2000,6 +2074,16 @@
         }
 
         // Search & Filter Inputs
+        if ($("statPlayedBtn")) {
+          $("statPlayedBtn").addEventListener("click", () => {
+            state.onlyPlayed = !state.onlyPlayed;
+            updatePlayedStatCardUI();
+            renderGames();
+            showToast(
+              state.onlyPlayed ? "已篩選顯示有遊玩紀錄的推薦桌遊" : "已顯示全部收錄桌遊"
+            );
+          });
+        }
         if ($("searchInput")) {
           $("searchInput").addEventListener("input", (e) => {
             state.searchQuery = e.target.value;
