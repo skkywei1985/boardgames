@@ -3,70 +3,41 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>個人年度桌遊精選 | Annual Board Game Showcase</title>
+  <title>年度桌遊精選｜skkywei</title>
 
-  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <!-- Google Fonts: Noto Serif TC & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Custom Theme Configuration -->
   <script>
-    if (typeof tailwind !== "undefined") {
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              paper: '#FAF8F5',
-              cream: '#F3EFE8',
-              forest: '#1B3B2B',
-              forestDark: '#12291E',
-              ink: '#1F2421',
-              terracotta: '#C85A32',
-              terracottaDark: '#A84724',
-              gold: '#D97706',
-              goldDark: '#B45309',
-            },
-            fontFamily: {
-              sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-              serif: ['"Noto Serif TC"', 'Georgia', 'serif'],
-            },
-            boxShadow: {
-              editorial: '0 4px 20px -2px rgba(27, 59, 43, 0.06), 0 2px 6px -1px rgba(27, 59, 43, 0.03)',
-              editorialHover: '0 16px 32px -8px rgba(27, 59, 43, 0.14), 0 6px 12px -4px rgba(27, 59, 43, 0.06)',
-            },
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#FAF7F2",
+            cream: "#F2EBE0",
+            ink: "#1E1C1A",
+            terracotta: "#B8532A",
+            forest: "#1E6B52",
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', "system-ui", "sans-serif"],
+            serif: ['"Noto Serif TC"', "Georgia", "serif"],
+          },
+          boxShadow: {
+            editorial: "0 4px 20px -2px rgba(30, 28, 26, 0.06), 0 2px 6px -1px rgba(30, 28, 26, 0.04)",
+            editorialHover: "0 14px 30px -6px rgba(30, 28, 26, 0.12), 0 4px 12px -2px rgba(30, 28, 26, 0.06)",
           },
         },
-      };
-    }
+      },
+    };
   </script>
 
   <style>
-    body {
-      background-color: #FAF8F5;
-      color: #1F2421;
-      font-family: "Noto Sans TC", system-ui, -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .line-clamp-2 {
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .line-clamp-3 {
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    /* Hide scrollbar for horizontal pill bars */
+    /* 隱藏橫向捲軸但保留滑動功能 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -75,122 +46,136 @@
       scrollbar-width: none;
     }
 
-    /* Geometric Editorial Fallback Pattern */
-    .editorial-pattern {
-      background-image:
-        radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(200, 90, 50, 0.25) 0%, transparent 50%),
-        linear-gradient(135deg, #1B3B2B 0%, #163023 55%, #233329 100%);
+    /* 骨架屏呼吸動畫 */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, #efeae2 25%, #f7f4ee 50%, #efeae2 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
     }
 
-    @keyframes modalIn {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .animate-modal {
-      animation: modalIn 0.2s ease-out forwards;
+    /* 多行文字截斷 */
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-terracotta/20 selection:text-forest">
+<body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col selection:bg-amber-200/70 selection:text-ink">
 
   <!-- =========================================================
-       TOP EDITORIAL HEADER
+       ADMIN BAR (HIDDEN BY DEFAULT FOR VISITORS)
+       觸發方式：網址加上 ?admin=1 或 3 秒內連點左上角骰子 5 次
   ========================================================== -->
-  <header class="bg-paper/95 backdrop-blur-md border-b border-stone-200/80 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+  <div id="adminBar" class="hidden bg-stone-900 text-stone-100 border-b border-stone-800 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          站長管理模式
+        </span>
+        <span id="adminSyncStatus" class="text-stone-300">準備同步資料...</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="adminSyncBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white font-medium border border-stone-700 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          立即重新同步
+        </button>
+        <button
+          id="adminSettingsBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-white font-medium border border-stone-700 transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          設定連線
+        </button>
+        <button
+          id="adminExitBtn"
+          type="button"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-950/60 hover:bg-red-900/70 text-red-200 font-medium border border-red-800/60 transition-colors"
+        >
+          退出管理模式
+        </button>
+      </div>
+    </div>
+  </div>
 
-        <!-- Brand & Title -->
+  <!-- =========================================================
+       HEADER (EDITORIAL BRANDING & STATS)
+  ========================================================== -->
+  <header class="bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand & Author Credit -->
         <div class="flex items-start sm:items-center gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-forest to-terracotta text-white flex items-center justify-center shadow-md shrink-0">
-            <!-- Dice SVG Icon -->
+          <!-- Dice Logo (Secret 5-tap trigger for Admin Mode) -->
+          <button
+            id="diceLogoBtn"
+            type="button"
+            aria-label="年度桌遊精選"
+            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta to-amber-700 text-white flex items-center justify-center shadow-md shrink-0 hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+          >
             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="14" height="14" x="3" y="3" rx="2.5"></rect>
-              <circle cx="7.5" cy="7.5" r="1" fill="currentColor"></circle>
-              <circle cx="12.5" cy="12.5" r="1" fill="currentColor"></circle>
-              <path d="M17 7h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2"></path>
+              <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+              <path d="M16 8h.01"></path>
+              <path d="M12 12h.01"></path>
+              <path d="M8 16h.01"></path>
+              <path d="M8 8h.01"></path>
+              <path d="M16 16h.01"></path>
             </svg>
-          </div>
+          </button>
+
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h1 class="text-xl sm:text-2xl font-serif font-bold tracking-tight text-forest">
-                個人年度桌遊精選
+              <h1 class="text-2xl sm:text-3xl font-serif font-bold tracking-tight text-ink">
+                年度桌遊精選
               </h1>
-              <span class="hidden sm:inline-block text-xs font-serif tracking-widest uppercase text-stone-400">
-                Annual Board Game Showcase
-              </span>
-              <!-- Connection Status Pill -->
-              <span id="statusPill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900 border border-amber-200/80">
-                <span id="statusDot" class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-                <span id="statusText">正在同步 Notion...</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-cream text-terracotta border border-amber-200/90 text-xs font-semibold tracking-wide">
+                Curated by skkywei
               </span>
             </div>
-            <p class="text-xs sm:text-sm text-stone-500 mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              <span>Notion 雙資料庫自動整合・收錄已標註「個人年度遊戲」</span>
-              <span class="hidden sm:inline text-stone-300">|</span>
-              <span id="lastUpdatedText" class="text-stone-400 text-xs">最後同步：讀取中...</span>
+            <p class="text-xs sm:text-sm text-stone-500 mt-1">
+              私房嚴選各年度最值得開團與收藏的桌上遊戲清單
             </p>
           </div>
         </div>
 
-        <!-- Compact Stats & Actions -->
-        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
-          <!-- Stats Pill -->
-          <div class="flex items-center gap-3 px-3.5 py-2 rounded-xl bg-white border border-stone-200/80 shadow-sm text-xs">
-            <div class="flex items-center gap-1.5">
-              <span class="text-stone-400">跨年度</span>
-              <span id="statYears" class="font-bold text-forest text-sm">—</span>
-            </div>
-            <span class="text-stone-200">|</span>
-            <div class="flex items-center gap-1.5">
-              <span class="text-stone-400">總收錄</span>
-              <span id="statTotal" class="font-bold text-terracotta text-sm">—</span>
-            </div>
-            <span class="text-stone-200">|</span>
-            <div class="flex items-center gap-1.5" title="雙資料庫重複項目已自動以桌遊收藏資料庫為主並互補欄位">
-              <span class="text-stone-400">雙庫合併</span>
-              <span id="statMerged" class="font-bold text-gold text-sm">—</span>
-            </div>
+        <!-- Header Stats Strip -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="px-3.5 py-2 rounded-xl bg-paper border border-stone-200/80 flex items-center gap-2">
+            <span class="text-xs text-stone-500">收錄年份</span>
+            <strong id="statYears" class="text-sm sm:text-base font-serif font-bold text-ink">--</strong>
           </div>
-
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-2">
-            <button
-              id="refreshBtn"
-              type="button"
-              class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-medium text-forest bg-white hover:bg-cream active:scale-[0.98] transition-all border border-stone-200/90 shadow-sm"
-              title="立即重新同步 Notion 資料庫"
-            >
-              <svg id="refreshIcon" class="w-4 h-4 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-                <path d="M3 3v5h5"></path>
-                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-                <path d="M16 16h5v5"></path>
-              </svg>
-              <span class="hidden sm:inline">立即重新同步</span>
-            </button>
-
-            <button
-              id="openSettingsBtn"
-              type="button"
-              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-white bg-forest hover:bg-forestDark active:scale-[0.98] transition-all shadow-sm"
-            >
-              <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
-                <circle cx="12" cy="12" r="3"></circle>
-              </svg>
-              <span>設定連線</span>
-            </button>
+          <div class="px-3.5 py-2 rounded-xl bg-paper border border-stone-200/80 flex items-center gap-2">
+            <span class="text-xs text-stone-500">精選款數</span>
+            <strong id="statTotal" class="text-sm sm:text-base font-serif font-bold text-terracotta">--</strong>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-paper border border-stone-200/80 flex items-center gap-2">
+            <span class="text-xs text-stone-500">今日瀏覽</span>
+            <strong id="headerTodayViews" class="text-sm sm:text-base font-serif font-bold text-ink">--</strong>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-paper border border-stone-200/80 flex items-center gap-2">
+            <span class="text-xs text-stone-500">總瀏覽人數</span>
+            <strong id="headerTotalViews" class="text-sm sm:text-base font-serif font-bold text-forest">--</strong>
           </div>
         </div>
-
       </div>
     </div>
   </header>
@@ -198,32 +183,35 @@
   <!-- =========================================================
        MAIN CONTENT
   ========================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
-    <!-- Dynamic Year Tabs + View Mode Toggle -->
-    <section id="yearControlsSection" class="hidden mb-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-      <!-- Year Tabs -->
-      <div id="yearTabsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+    <!-- Year Tabs & View Mode Toggle -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div id="yearTabsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Dynamic Year Tabs injected here -->
+      </div>
 
-      <!-- View Mode Toggle (Visible when '全部年度' is active) -->
-      <div id="viewModeWrapper" class="inline-flex items-center p-1 rounded-xl bg-white border border-stone-200/80 shadow-sm self-start md:self-auto shrink-0">
+      <!-- View Mode Switch (Visible when viewing "全部") -->
+      <div id="viewModeSwitch" class="inline-flex items-center p-1 rounded-xl bg-cream/80 border border-stone-200/80 shrink-0 self-start sm:self-auto">
         <button
           id="viewTimelineBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all bg-forest text-white shadow-sm"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-ink shadow-sm"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="4" rx="2"></rect>
-            <path d="M16 2v4"></path>
-            <path d="M8 2v4"></path>
-            <path d="M3 10h18"></path>
+            <line x1="8" x2="21" y1="6" y2="6"></line>
+            <line x1="8" x2="21" y1="12" y2="12"></line>
+            <line x1="8" x2="21" y1="18" y2="18"></line>
+            <line x1="3" x2="3.01" y1="6" y2="6"></line>
+            <line x1="3" x2="3.01" y1="12" y2="12"></line>
+            <line x1="3" x2="3.01" y1="18" y2="18"></line>
           </svg>
-          <span>年度分組時間軸</span>
+          年度時間軸
         </button>
         <button
           id="viewGridBtn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all text-stone-600 hover:text-forest"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-stone-500 hover:text-ink"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="7" height="7" x="3" y="3" rx="1"></rect>
@@ -231,15 +219,16 @@
             <rect width="7" height="7" x="14" y="14" rx="1"></rect>
             <rect width="7" height="7" x="3" y="14" rx="1"></rect>
           </svg>
-          <span>精選網格檢視</span>
+          網格檢視
         </button>
       </div>
     </section>
 
-    <!-- Search & Multi-Facet Filter Toolbar (NO DB Source Dropdown) -->
-    <section id="filterToolbar" class="bg-white rounded-2xl p-4 sm:p-5 shadow-editorial border border-stone-200/75 mb-7 space-y-4">
+    <!-- Search, Dropdown Filters & Dynamic Pill Bars -->
+    <section class="bg-white rounded-2xl border border-stone-200/80 shadow-editorial p-4 sm:p-5 space-y-4">
+      <!-- Top Row: Search + Players + Weight + Sort -->
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-        <!-- Keyword Search -->
+        <!-- Search Input -->
         <div class="relative md:col-span-5">
           <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="11" cy="11" r="8"></circle>
@@ -248,16 +237,16 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="搜尋中文名、英文名、遊戲類型或心得..."
-            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta transition-all"
+            placeholder="搜尋中文名、英文名、遊戲類型、遊戲機制或心得..."
+            class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-terracotta transition-all"
           />
           <button
             id="clearSearchBtn"
             type="button"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-stone-400 hover:text-ink rounded-lg"
             aria-label="清除搜尋"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-stone-400 hover:text-ink hover:bg-stone-200/60 transition-colors"
           >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M18 6 6 18"></path>
               <path d="m6 6 12 12"></path>
             </svg>
@@ -268,13 +257,13 @@
         <div class="relative md:col-span-2">
           <select
             id="playersSelect"
-            aria-label="遊玩人數篩選"
-            class="w-full px-3.5 pr-8 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta appearance-none cursor-pointer transition-all"
+            aria-label="遊玩人數"
+            class="w-full px-3.5 pr-8 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-terracotta appearance-none cursor-pointer transition-all"
           >
             <option value="all">全部人數</option>
-            <option value="2">2人</option>
-            <option value="3-4">3-4人</option>
-            <option value="5+">5人以上</option>
+            <option value="2">2 人</option>
+            <option value="3-4">3–4 人</option>
+            <option value="5+">5 人以上</option>
           </select>
           <svg class="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m6 9 6 6 6-6"></path>
@@ -285,8 +274,8 @@
         <div class="relative md:col-span-2">
           <select
             id="weightSelect"
-            aria-label="難度篩選"
-            class="w-full px-3.5 pr-8 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta appearance-none cursor-pointer transition-all"
+            aria-label="難度區間"
+            class="w-full px-3.5 pr-8 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-terracotta appearance-none cursor-pointer transition-all"
           >
             <option value="all">全部難度</option>
             <option value="light">輕度 (&lt; 2.0)</option>
@@ -303,12 +292,13 @@
           <select
             id="sortSelect"
             aria-label="排序方式"
-            class="w-full px-3.5 pr-8 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta appearance-none cursor-pointer transition-all"
+            class="w-full px-3.5 pr-8 py-2.5 rounded-xl bg-paper border border-stone-200 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/25 focus:border-terracotta appearance-none cursor-pointer transition-all"
           >
+            <option value="default">預設（年度與個人評分）</option>
             <option value="personal-desc">個人評分（高 → 低）</option>
             <option value="bgg-desc">BGG 評分（高 → 低）</option>
-            <option value="weight-asc">難度（低 → 高）</option>
             <option value="weight-desc">難度（高 → 低）</option>
+            <option value="weight-asc">難度（低 → 高）</option>
             <option value="name-asc">名稱排序（A → Z）</option>
           </select>
           <svg class="w-4 h-4 text-stone-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -317,262 +307,249 @@
         </div>
       </div>
 
-      <!-- Dynamic Game Type Tag Pills Bar -->
-      <div id="tagsRow" class="hidden flex items-start sm:items-center gap-2.5 pt-1">
-        <span class="text-xs font-semibold text-stone-500 shrink-0 mt-1.5 sm:mt-0 inline-flex items-center gap-1">
+      <!-- Dynamic Game Category Tags Bar (Warm Tones) -->
+      <div id="tagsRow" class="hidden flex items-start gap-2.5 pt-1">
+        <span class="text-xs font-semibold text-stone-500 shrink-0 mt-1.5 inline-flex items-center gap-1">
           <svg class="w-3.5 h-3.5 text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path>
             <circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle>
           </svg>
           遊戲類型
         </span>
-        <div id="categoryTagsContainer" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 flex-1"></div>
+        <div id="categoryTagsContainer" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
+      </div>
+
+      <!-- Dynamic Game Mechanics Bar (Forest/Emerald Tones) -->
+      <div id="mechanicsRow" class="hidden flex items-start gap-2.5 pt-1">
+        <span class="text-xs font-semibold text-stone-500 shrink-0 mt-1.5 inline-flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 text-forest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          遊戲機制
+        </span>
+        <div id="mechanicsTagsContainer" class="flex flex-wrap items-center gap-1.5 flex-1"></div>
       </div>
 
       <!-- Results Count & One-Click Reset -->
-      <div class="flex items-center justify-between pt-2.5 border-t border-stone-100 text-xs sm:text-sm">
-        <p id="resultsCount" class="text-stone-500 font-medium">正在連線讀取 Notion 資料庫...</p>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-xs text-stone-500">
+        <span id="resultsCount">正在載入精選桌遊...</span>
         <button
           id="resetFiltersBtn"
           type="button"
-          class="hidden text-xs font-semibold text-terracotta hover:text-terracottaDark inline-flex items-center gap-1 transition-colors"
+          class="hidden inline-flex items-center gap-1 font-semibold text-terracotta hover:underline"
         >
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
             <path d="M3 3v5h5"></path>
           </svg>
-          清除所有篩選
+          重設所有篩選條件
         </button>
       </div>
     </section>
 
-    <!-- Loading Skeleton Grid -->
-    <section id="loadingGrid" class="space-y-4">
-      <div class="flex items-center gap-2.5 text-sm text-stone-500 font-medium">
-        <svg class="w-4 h-4 animate-spin text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
-        </svg>
-        <span>正在從 Notion 雙資料庫即時同步您的年度推薦桌遊...</span>
+    <!-- Loading Skeleton State -->
+    <section id="loadingState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-editorial">
+        <div class="h-48 skeleton"></div>
+        <div class="p-5 space-y-3">
+          <div class="h-5 w-2/3 rounded-md skeleton"></div>
+          <div class="h-3.5 w-1/2 rounded-md skeleton"></div>
+          <div class="flex gap-2 pt-2">
+            <div class="h-6 w-16 rounded-lg skeleton"></div>
+            <div class="h-6 w-20 rounded-lg skeleton"></div>
+          </div>
+          <div class="h-12 w-full rounded-lg skeleton"></div>
+        </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="bg-white rounded-2xl overflow-hidden shadow-editorial border border-stone-200/75 animate-pulse">
-          <div class="h-44 bg-stone-200/80"></div>
-          <div class="p-5 space-y-3">
-            <div class="h-5 bg-stone-200 rounded w-2/3"></div>
-            <div class="h-3 bg-stone-200 rounded w-1/3"></div>
-            <div class="grid grid-cols-3 gap-2 pt-2">
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-            </div>
-            <div class="h-10 bg-stone-100 rounded-xl"></div>
+      <div class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-editorial">
+        <div class="h-48 skeleton"></div>
+        <div class="p-5 space-y-3">
+          <div class="h-5 w-3/4 rounded-md skeleton"></div>
+          <div class="h-3.5 w-1/3 rounded-md skeleton"></div>
+          <div class="flex gap-2 pt-2">
+            <div class="h-6 w-16 rounded-lg skeleton"></div>
+            <div class="h-6 w-20 rounded-lg skeleton"></div>
           </div>
+          <div class="h-12 w-full rounded-lg skeleton"></div>
         </div>
-        <div class="bg-white rounded-2xl overflow-hidden shadow-editorial border border-stone-200/75 animate-pulse hidden md:block">
-          <div class="h-44 bg-stone-200/80"></div>
-          <div class="p-5 space-y-3">
-            <div class="h-5 bg-stone-200 rounded w-3/4"></div>
-            <div class="h-3 bg-stone-200 rounded w-1/2"></div>
-            <div class="grid grid-cols-3 gap-2 pt-2">
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-            </div>
-            <div class="h-10 bg-stone-100 rounded-xl"></div>
+      </div>
+      <div class="bg-white rounded-2xl overflow-hidden border border-stone-200/80 shadow-editorial hidden lg:block">
+        <div class="h-48 skeleton"></div>
+        <div class="p-5 space-y-3">
+          <div class="h-5 w-1/2 rounded-md skeleton"></div>
+          <div class="h-3.5 w-2/5 rounded-md skeleton"></div>
+          <div class="flex gap-2 pt-2">
+            <div class="h-6 w-16 rounded-lg skeleton"></div>
+            <div class="h-6 w-20 rounded-lg skeleton"></div>
           </div>
-        </div>
-        <div class="bg-white rounded-2xl overflow-hidden shadow-editorial border border-stone-200/75 animate-pulse hidden lg:block">
-          <div class="h-44 bg-stone-200/80"></div>
-          <div class="p-5 space-y-3">
-            <div class="h-5 bg-stone-200 rounded w-1/2"></div>
-            <div class="h-3 bg-stone-200 rounded w-1/3"></div>
-            <div class="grid grid-cols-3 gap-2 pt-2">
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-              <div class="h-8 bg-stone-100 rounded-lg"></div>
-            </div>
-            <div class="h-10 bg-stone-100 rounded-xl"></div>
-          </div>
+          <div class="h-12 w-full rounded-lg skeleton"></div>
         </div>
       </div>
     </section>
 
-    <!-- Error State (Timeout / Network / API Error) -->
-    <section id="errorState" class="hidden bg-white rounded-3xl border border-red-200/80 p-10 sm:p-12 text-center shadow-editorial max-w-2xl mx-auto">
-      <div class="w-16 h-16 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mx-auto mb-4">
-        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Error State with Retry Button -->
+    <section id="errorState" class="hidden bg-white rounded-2xl border border-red-200/80 shadow-editorial p-8 sm:p-12 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 mx-auto flex items-center justify-center">
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" x2="12" y1="8" y2="12"></line>
           <line x1="12" x2="12.01" y1="16" y2="16"></line>
         </svg>
       </div>
-      <h3 class="text-lg font-serif font-bold text-forest mb-2">無法讀取 Notion 資料庫</h3>
-      <p id="errorMessage" class="text-sm text-stone-600 mb-6 leading-relaxed"></p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <button
-          id="errorRetryBtn"
-          type="button"
-          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-medium hover:bg-terracottaDark transition-colors shadow-sm"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
-            <path d="M16 16h5v5"></path>
-          </svg>
-          <span>重新載入</span>
-        </button>
-        <button
-          id="errorSettingsBtn"
-          type="button"
-          class="px-5 py-2.5 rounded-xl bg-paper text-forest border border-stone-200 text-sm font-medium hover:bg-cream transition-colors"
-        >
-          檢查連線網址
-        </button>
+      <div class="space-y-1.5">
+        <h2 class="text-lg font-serif font-bold text-ink">暫時無法載入桌遊資料</h2>
+        <p id="errorMessage" class="text-sm text-stone-500 max-w-md mx-auto">連線逾時或伺服器回應異常，請稍後再試。</p>
       </div>
-    </section>
-
-    <!-- Empty Filter State -->
-    <section id="emptyState" class="hidden bg-white rounded-3xl border border-stone-200/80 p-12 text-center shadow-editorial">
-      <div class="w-16 h-16 rounded-2xl bg-amber-50 text-terracotta flex items-center justify-center mx-auto mb-4">
-        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.3-4.3"></path>
-          <path d="m13.5 8.5-5 5"></path>
-          <path d="m8.5 8.5 5 5"></path>
-        </svg>
-      </div>
-      <h3 class="text-lg font-serif font-bold text-forest mb-1">找不到符合條件的桌遊</h3>
-      <p class="text-sm text-stone-500 mb-5">請嘗試切換年度、調整關鍵字或清除篩選條件。</p>
       <button
-        id="emptyResetBtn"
+        id="retryFetchBtn"
         type="button"
-        class="px-5 py-2.5 rounded-xl bg-forest text-white text-sm font-medium hover:bg-forestDark transition-colors"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ink hover:bg-stone-800 text-white text-sm font-semibold transition-colors shadow-sm"
       >
-        顯示全部桌遊
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+          <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+          <path d="M16 16h5v5"></path>
+        </svg>
+        重新載入
       </button>
     </section>
 
-    <!-- Main Showcase Container -->
+    <!-- Empty Filter Result State -->
+    <section id="emptyState" class="hidden bg-white rounded-2xl border border-stone-200/80 shadow-editorial p-10 text-center space-y-3">
+      <div class="w-12 h-12 rounded-2xl bg-cream text-stone-500 mx-auto flex items-center justify-center">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+      </div>
+      <h2 class="text-base font-serif font-bold text-ink">找不到符合條件的桌遊</h2>
+      <p class="text-sm text-stone-500">試著調整關鍵字、類型標籤或遊戲機制條件。</p>
+      <button
+        id="emptyResetBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cream hover:bg-amber-100 text-terracotta text-xs font-semibold transition-colors"
+      >
+        清除所有篩選
+      </button>
+    </section>
+
+    <!-- Showcase Container (Timeline / Grid + Classic Hall of Fame at Bottom) -->
     <section id="showcaseContainer" class="hidden space-y-10"></section>
 
   </main>
 
   <!-- =========================================================
-       FOOTER
+       FOOTER (CLEAN VISITOR FOOTER WITH COUNTER)
   ========================================================== -->
-  <footer class="border-t border-stone-200/80 bg-white/70 mt-14">
+  <footer class="border-t border-stone-200/80 bg-white/80 mt-14">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
-      <p>© <span id="footerYear">2026</span> 個人年度桌遊精選・Annual Board Game Showcase</p>
-      <p>即時串接 Notion 雙資料庫・重複項目自動以桌遊收藏資料庫為主</p>
+      <p>© <span id="footerYear">2026</span> skkywei 年度桌遊精選</p>
+      <p class="inline-flex items-center gap-2 font-medium text-stone-600">
+        <span>今日瀏覽：<strong id="footerTodayViews" class="text-ink">--</strong> 人次</span>
+        <span class="text-stone-300">｜</span>
+        <span>總瀏覽人數：<strong id="footerTotalViews" class="text-forest">--</strong> 人次</span>
+      </p>
     </div>
   </footer>
 
   <!-- =========================================================
        GAME DETAIL MODAL
   ========================================================== -->
-  <div
-    id="detailModal"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-forestDark/60 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="bg-white w-full max-w-2xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-modal border border-stone-200">
-      <!-- Cover Area -->
-      <div id="modalCoverContainer" class="relative h-52 sm:h-60 shrink-0 overflow-hidden"></div>
+  <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-stone-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 relative">
+      <!-- Close Button -->
+      <button
+        id="closeDetailModalBtn"
+        type="button"
+        aria-label="關閉視窗"
+        class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-700 shadow-md flex items-center justify-center transition-colors"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
 
-      <!-- Scrollable Body -->
-      <div class="p-6 sm:p-7 overflow-y-auto space-y-5">
-        <!-- Title, Badges & Personal Rating -->
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span id="modalAwardBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-forest text-white"></span>
-              <span id="modalOwnedBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200/80">
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                已收藏
-              </span>
-              <span id="modalMergedBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200/70">
-                雙庫整合資料
-              </span>
+      <!-- Cover Banner -->
+      <div id="modalCoverContainer" class="h-56 sm:h-64 w-full relative"></div>
+
+      <!-- Modal Content -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- Badges & Title -->
+        <div class="space-y-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalAwardBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-ink text-white"></span>
+            <span id="modalOwnedBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              已收藏
+            </span>
+            <span id="modalPlayDateBadge" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium bg-paper text-stone-600 border border-stone-200"></span>
+          </div>
+          <h2 id="modalTitle" class="text-2xl sm:text-3xl font-serif font-bold text-ink leading-snug"></h2>
+          <p id="modalEnTitle" class="text-sm text-stone-400 font-medium"></p>
+        </div>
+
+        <!-- Key Metrics Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/70 text-center">
+            <div class="text-[11px] font-semibold text-amber-800/80">個人評分</div>
+            <div class="mt-1 flex items-baseline justify-center gap-0.5">
+              <strong id="modalPersonalRating" class="text-xl font-serif font-black text-terracotta">--</strong>
+              <span class="text-xs text-stone-400 font-semibold">/10</span>
             </div>
-            <h2 id="modalTitle" class="text-2xl font-serif font-bold text-forest"></h2>
-            <p id="modalEnTitle" class="text-sm text-stone-500 mt-0.5 font-medium"></p>
           </div>
-
-          <!-- Personal Rating / 10 -->
-          <div class="inline-flex items-baseline gap-1 px-4 py-2.5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200/80 self-start shrink-0">
-            <span class="text-xs font-semibold text-amber-900/70 mr-1">個人評分</span>
-            <span id="modalPersonalRating" class="text-2xl font-serif font-black text-terracotta"></span>
-            <span class="text-xs font-medium text-amber-900/60">/ 10</span>
+          <div class="p-3 rounded-2xl bg-paper border border-stone-200/80 text-center">
+            <div class="text-[11px] font-semibold text-stone-500">BGG 評分</div>
+            <div class="mt-1">
+              <strong id="modalBggRating" class="text-xl font-serif font-bold text-ink">--</strong>
+            </div>
           </div>
-        </div>
-
-        <!-- Specs Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-2xl bg-paper border border-stone-200/70">
-          <div class="text-center p-1">
-            <div class="text-[11px] text-stone-400 mb-0.5">BGG 評分</div>
-            <div id="modalBgg" class="text-sm font-bold text-forest"></div>
+          <div class="p-3 rounded-2xl bg-paper border border-stone-200/80 text-center">
+            <div class="text-[11px] font-semibold text-stone-500">遊戲難度</div>
+            <div class="mt-1">
+              <span id="modalWeightBadge" class="inline-block px-2 py-0.5 rounded-lg text-xs font-semibold border">--</span>
+            </div>
           </div>
-          <div class="text-center p-1 sm:border-l border-stone-200/80">
-            <div class="text-[11px] text-stone-400 mb-0.5">策略難度</div>
-            <div id="modalWeight" class="text-sm font-bold text-ink"></div>
-          </div>
-          <div class="text-center p-1 sm:border-l border-stone-200/80">
-            <div class="text-[11px] text-stone-400 mb-0.5">遊戲人數</div>
-            <div id="modalPlayers" class="text-sm font-bold text-ink"></div>
-          </div>
-          <div class="text-center p-1 sm:border-l border-stone-200/80">
-            <div class="text-[11px] text-stone-400 mb-0.5">最近遊玩</div>
-            <div id="modalPlayDate" class="text-sm font-bold text-ink"></div>
+          <div class="p-3 rounded-2xl bg-paper border border-stone-200/80 text-center">
+            <div class="text-[11px] font-semibold text-stone-500">遊玩人數</div>
+            <div class="mt-1">
+              <strong id="modalPlayers" class="text-sm font-bold text-ink">--</strong>
+            </div>
           </div>
         </div>
 
-        <!-- All Category Tags -->
-        <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
-
-        <!-- Editorial Review -->
-        <div class="space-y-1.5">
-          <h3 class="text-sm font-serif font-bold text-forest">個人心得與推薦語</h3>
-          <p id="modalReview" class="text-sm sm:text-base leading-relaxed text-stone-600 whitespace-pre-line"></p>
+        <!-- Clickable Category Tags & Mechanics -->
+        <div class="space-y-3">
+          <div>
+            <div class="text-xs font-semibold text-stone-400 mb-1.5">遊戲類型（點擊可套用篩選）</div>
+            <div id="modalTags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="modalMechanicsWrapper" class="hidden">
+            <div class="text-xs font-semibold text-stone-400 mb-1.5">遊戲機制（點擊可套用篩選）</div>
+            <div id="modalMechanics" class="flex flex-wrap gap-1.5"></div>
+          </div>
         </div>
-      </div>
 
-      <!-- Modal Footer -->
-      <div class="px-6 py-4 bg-paper border-t border-stone-200/80 flex items-center justify-end gap-3 shrink-0">
-        <button
-          id="closeDetailModalBtn"
-          type="button"
-          class="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-forest hover:bg-forestDark transition-colors"
-        >
-          關閉視窗
-        </button>
+        <!-- Personal Review -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-paper border border-stone-200/80 space-y-1.5">
+          <div class="text-xs font-bold text-terracotta uppercase tracking-wider">個人推薦心得</div>
+          <p id="modalReview" class="text-sm text-stone-700 leading-relaxed whitespace-pre-line"></p>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================
-       SETTINGS MODAL (GAS API URL)
+       ADMIN SETTINGS MODAL (CUSTOM GAS URL)
   ========================================================== -->
-  <div
-    id="settingsModal"
-    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-forestDark/60 backdrop-blur-sm"
-    role="dialog"
-    aria-modal="true"
-  >
-    <div class="bg-white w-full max-w-xl max-h-[90vh] rounded-3xl overflow-hidden shadow-2xl flex flex-col animate-modal border border-stone-200">
-      <!-- Header -->
-      <div class="px-6 py-5 border-b border-stone-200/80 flex items-center justify-between">
-        <div>
-          <h2 class="text-lg font-serif font-bold text-forest">設定資料庫連線</h2>
-          <p class="text-xs text-stone-500 mt-0.5">已預設綁定您的 Google Apps Script (GAS) 雙資料庫 API</p>
-        </div>
-        <button
-          id="closeSettingsBtn"
-          type="button"
-          class="p-2 rounded-xl text-stone-400 hover:text-forest hover:bg-stone-100 transition-colors"
-          aria-label="關閉設定視窗"
-        >
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-serif font-bold text-ink">連線設定（站長專用）</h3>
+        <button id="closeSettingsModalBtn" type="button" class="p-1.5 rounded-lg text-stone-400 hover:text-ink hover:bg-stone-100">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6 6 18"></path>
             <path d="m6 6 12 12"></path>
@@ -580,138 +557,102 @@
         </button>
       </div>
 
-      <!-- Body -->
-      <div class="p-6 overflow-y-auto space-y-4">
-        <div class="space-y-2">
-          <label for="apiUrlInput" class="block text-sm font-semibold text-forest">
-            Google Apps Script (GAS) 網頁應用程式網址
-          </label>
-          <input
-            id="apiUrlInput"
-            type="url"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-stone-300 text-sm text-ink placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-terracotta/25 focus:border-terracotta"
-          />
-          <p class="text-xs text-stone-500 leading-relaxed">
-            系統會自動儲存您輸入的網址於瀏覽器中；若清空或點擊「恢復預設綁定網址」，將重新使用您原本部署好的雙庫同步網址。
-          </p>
-        </div>
-
-        <div class="rounded-2xl bg-paper border border-stone-200/80 p-4 text-xs text-stone-600 space-y-1.5">
-          <div class="font-semibold text-forest">連線規格說明</div>
-          <p>• 自動逾時保護：15 秒（逾時將顯示錯誤訊息並提供重新載入）</p>
-          <p>• 資料更新方式：每次開啟網頁或點擊「立即重新同步」時即時抓取 Notion 最新資料</p>
-        </div>
+      <div class="space-y-2">
+        <label for="gasUrlInput" class="block text-xs font-semibold text-stone-600">API 同步網址 (Google Apps Script Web App URL)</label>
+        <input
+          id="gasUrlInput"
+          type="url"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-paper border border-stone-200 text-xs font-mono text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/30 focus:border-terracotta"
+        />
+        <p class="text-[11px] text-stone-400">留空並儲存將自動恢復為預設綁定網址。</p>
       </div>
 
-      <!-- Footer -->
-      <div class="px-6 py-4 bg-paper border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2.5">
-        <button
-          id="restoreDefaultUrlBtn"
-          type="button"
-          class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-stone-600 hover:text-forest hover:bg-stone-200/70 transition-colors"
-        >
-          恢復預設綁定網址
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="resetDefaultUrlBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-stone-100 transition-colors">
+          恢復預設網址
         </button>
-
-        <div class="flex items-center gap-2 ml-auto">
-          <button
-            id="cancelSettingsBtn"
-            type="button"
-            class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 bg-white border border-stone-200 hover:bg-stone-50 transition-colors"
-          >
-            取消
-          </button>
-          <button
-            id="saveAndSyncBtn"
-            type="button"
-            class="px-5 py-2.5 rounded-xl text-sm font-medium text-white bg-terracotta hover:bg-terracottaDark shadow-sm transition-colors"
-          >
-            儲存並立即同步
-          </button>
-        </div>
+        <button id="saveSettingsBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-ink hover:bg-stone-800 text-white transition-colors">
+          儲存並重新同步
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- =========================================================
-       TOAST NOTIFICATION CONTAINER
-  ========================================================== -->
+  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- =========================================================
-       PURE VANILLA JAVASCRIPT
+       APPLICATION LOGIC (PURE VANILLA JS)
   ========================================================== -->
   <script>
     (function () {
       "use strict";
 
-      /**
-       * 1. SAFE STORAGE WRAPPER (Prevents SecurityError in sandboxed iframes)
-       */
+      /* -------------------------------------------------------
+         1. CONSTANTS & SAFE STORAGE
+      ------------------------------------------------------- */
+      const DEFAULT_GAS_URL =
+        "https://script.google.com/macros/s/AKfycbwS91lRWsMJLQdAGr1yNJvU02Yc3-9dPeu2cCNoRxMHfsMELRvCN7S5vxv05u5estfQOA/exec";
+      const STORAGE_KEY_URL = "skkywei_boardgames_gas_url_v1";
+      const STORAGE_KEY_ADMIN = "skkywei_boardgames_admin_mode_v1";
+      const FETCH_TIMEOUT_MS = 15000;
+
       const safeStorage = {
-        getItem: function (key) {
+        get(key) {
           try {
-            return window.localStorage ? window.localStorage.getItem(key) : null;
-          } catch (err) {
+            return window.localStorage.getItem(key);
+          } catch (_) {
             return null;
           }
         },
-        setItem: function (key, value) {
+        set(key, val) {
           try {
-            if (window.localStorage) window.localStorage.setItem(key, value);
-          } catch (err) {
-            // Silently ignore in restricted sandbox
-          }
+            window.localStorage.setItem(key, val);
+          } catch (_) {}
         },
-        removeItem: function (key) {
+        remove(key) {
           try {
-            if (window.localStorage) window.localStorage.removeItem(key);
-          } catch (err) {
-            // Silently ignore in restricted sandbox
-          }
+            window.localStorage.removeItem(key);
+          } catch (_) {}
         },
       };
 
-      /**
-       * 2. BOUND GAS ENDPOINT & CONSTANTS
-       */
-      const DEFAULT_GAS_URL =
-        "https://script.google.com/macros/s/AKfycbwS91lRWsMJLQdAGr1yNJvU02Yc3-9dPeu2cCNoRxMHfsMELRvCN7S5vxv05u5estfQOA/exec";
-      const STORAGE_KEY_URL = "bg_showcase_custom_gas_url_v4";
-      const FETCH_TIMEOUT_MS = 15000;
+      const $ = (id) => document.getElementById(id);
 
-      /**
-       * 3. APPLICATION STATE
-       */
+      /* -------------------------------------------------------
+         2. APPLICATION STATE
+      ------------------------------------------------------- */
       const state = {
-        apiUrl: safeStorage.getItem(STORAGE_KEY_URL) || DEFAULT_GAS_URL,
-        games: [],
-        mergedCount: 0,
-        updatedAt: null,
+        gasUrl: safeStorage.get(STORAGE_KEY_URL) || DEFAULT_GAS_URL,
+        isAdmin: false,
         isLoading: true,
         error: null,
+        games: [],
+        stats: { todayViews: null, totalViews: null },
+        updatedAt: null,
 
-        // Filter & View State
-        selectedYear: "all",
+        // Filters & View
+        selectedYear: "all", // "all" | "2026" | ... | "classic"
         viewMode: "timeline", // "timeline" | "grid"
         searchQuery: "",
         selectedTag: "all",
+        selectedMechanic: "all",
+        showAllMechanics: false,
         selectedPlayers: "all",
         selectedWeight: "all",
-        sortBy: "personal-desc",
+        sortBy: "default",
+
+        // Secret Dice 5-Tap Counter
+        diceTapCount: 0,
+        diceTapTimer: null,
       };
 
-      /**
-       * 4. DOM & UTILITY HELPERS
-       */
-      function $(id) {
-        return document.getElementById(id);
-      }
-
+      /* -------------------------------------------------------
+         3. UTILITY HELPERS
+      ------------------------------------------------------- */
       function escapeHtml(str) {
-        if (str === null || str === undefined) return "";
-        return String(str)
+        return String(str == null ? "" : str)
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -722,52 +663,59 @@
       function toNumOrNull(val) {
         if (val === null || val === undefined || val === "") return null;
         const n = Number(val);
-        return isNaN(n) ? null : n;
+        return Number.isFinite(n) ? n : null;
       }
 
-      function formatSyncTime(isoStr) {
-        const d = isoStr ? new Date(isoStr) : new Date();
-        if (isNaN(d.getTime())) return "剛剛";
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        const hh = String(d.getHours()).padStart(2, "0");
-        const min = String(d.getMinutes()).padStart(2, "0");
-        return yyyy + "/" + mm + "/" + dd + " " + hh + ":" + min;
+      function parseStringArray(rawVal) {
+        if (Array.isArray(rawVal)) {
+          return rawVal.map((item) => String(item).trim()).filter(Boolean);
+        }
+        if (typeof rawVal === "string" && rawVal.trim()) {
+          return rawVal
+            .split(/[,，、/|]+/)
+            .map((item) => item.trim())
+            .filter(Boolean);
+        }
+        return [];
       }
 
       function getWeightMeta(weight) {
-        if (weight === null || weight === undefined) {
-          return { level: "none", label: "—", badgeClass: "bg-stone-100 text-stone-500 border-stone-200/80" };
+        if (weight === null) {
+          return {
+            level: "unknown",
+            label: "難度未標",
+            badgeClass: "bg-stone-100 text-stone-500 border-stone-200",
+          };
         }
+        const formatted = weight.toFixed(2).replace(/\.?0+$/, "");
         if (weight < 2.0) {
           return {
             level: "light",
-            label: "輕度 " + weight.toFixed(2).replace(/\.00$/, ""),
-            badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200/80",
+            label: "輕度 " + formatted,
+            badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
           };
         }
         if (weight <= 3.0) {
           return {
             level: "medium",
-            label: "中度 " + weight.toFixed(2).replace(/\.00$/, ""),
-            badgeClass: "bg-amber-50 text-amber-800 border-amber-200/80",
+            label: "中度 " + formatted,
+            badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
           };
         }
         return {
           level: "heavy",
-          label: "重度 " + weight.toFixed(2).replace(/\.00$/, ""),
-          badgeClass: "bg-rose-50 text-rose-800 border-rose-200/80",
+          label: "重度 " + formatted,
+          badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
         };
       }
 
       function matchesPlayerFilter(playersStr, filterVal) {
         if (filterVal === "all") return true;
         if (!playersStr) return false;
-        const nums = String(playersStr).match(/\d+/g);
-        if (!nums || nums.length === 0) return false;
-        const minP = parseInt(nums[0], 10);
-        const maxP = nums.length > 1 ? parseInt(nums[1], 10) : minP;
+        const nums = (String(playersStr).match(/\d+/g) || []).map(Number);
+        if (nums.length === 0) return false;
+        const minP = Math.min.apply(null, nums);
+        const maxP = Math.max.apply(null, nums);
 
         if (filterVal === "2") return minP <= 2 && maxP >= 2;
         if (filterVal === "3-4") return maxP >= 3 && minP <= 4;
@@ -776,18 +724,55 @@
       }
 
       function getMeaningfulReview(game) {
-        const rev = (game.review || "").trim();
-        const award = (game.awardLabel || "").trim();
-        if (!rev || rev === award) return "";
-        return rev;
+        const r = (game.review || "").trim();
+        if (!r) return "";
+        // 若心得僅重複標註年份字樣（例如「2026年度推薦」），不重複顯示於摘要
+        if (r === game.awardLabel || /^\d{4}年度推薦$/.test(r)) return "";
+        return r;
       }
 
-      function normalizeGame(raw) {
-        const tags = Array.isArray(raw.tags)
-          ? raw.tags.map((t) => String(t).trim()).filter(Boolean)
-          : [];
+      function showToast(message, type) {
+        const container = $("toastContainer");
+        if (!container) return;
 
-        const yearNum = parseInt(raw.year, 10) || new Date().getFullYear();
+        const el = document.createElement("div");
+        const colorClass =
+          type === "error"
+            ? "bg-red-900 text-red-50 border-red-700"
+            : type === "success"
+            ? "bg-forest text-white border-emerald-700"
+            : "bg-ink text-white border-stone-700";
+
+        el.className =
+          "pointer-events-auto px-4 py-2.5 rounded-xl border shadow-lg text-xs font-medium transition-all duration-300 opacity-0 translate-y-2 " +
+          colorClass;
+        el.textContent = message;
+        container.appendChild(el);
+
+        requestAnimationFrame(() => {
+          el.classList.remove("opacity-0", "translate-y-2");
+        });
+
+        setTimeout(() => {
+          el.classList.add("opacity-0", "translate-y-2");
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      }
+
+      /* -------------------------------------------------------
+         4. DATA NORMALIZATION & FETCHING
+      ------------------------------------------------------- */
+      function normalizeGame(raw) {
+        const tags = parseStringArray(raw.tags);
+        const mechanics = parseStringArray(raw.mechanics);
+        const awardLabelStr = (raw.awardLabel || "").trim();
+
+        const isClassic =
+          raw.isClassic === true ||
+          awardLabelStr.includes("經典桌遊") ||
+          String(raw.year || "").toLowerCase() === "classic";
+
+        const yearNum = isClassic ? null : parseInt(raw.year, 10) || new Date().getFullYear();
         const personalRating = toNumOrNull(raw.personalRating);
         const bggRating = toNumOrNull(raw.bggRating);
         const weight = toNumOrNull(raw.weight);
@@ -797,68 +782,39 @@
           title: (raw.title || "未命名桌遊").trim(),
           enTitle: (raw.enTitle || "").trim(),
           year: yearNum,
-          awardLabel: (raw.awardLabel || yearNum + "年度推薦").trim(),
+          isClassic: isClassic,
+          awardLabel: awardLabelStr || (isClassic ? "經典桌遊" : yearNum + "年度推薦"),
           players: (raw.players || "").trim(),
           bggRating: bggRating,
           weight: weight,
           personalRating: personalRating,
           rating: toNumOrNull(raw.rating) || personalRating || bggRating || 0,
           tags: tags,
+          mechanics: mechanics,
           review: (raw.review || "").trim(),
           playDate: (raw.playDate || "").trim(),
           owned: Boolean(raw.owned),
           image: (raw.image || "").trim(),
-          source: raw.source || "collection",
-          merged: Boolean(raw.merged),
         };
       }
 
-      /**
-       * 5. TOAST NOTIFICATIONS
-       */
-      function showToast(message, type) {
-        const container = $("toastContainer");
-        if (!container) return;
-
-        const colorClass =
-          type === "error"
-            ? "bg-red-900 text-white border-red-700"
-            : type === "success"
-              ? "bg-forest text-white border-emerald-700"
-              : "bg-ink text-white border-stone-700";
-
-        const toast = document.createElement("div");
-        toast.className =
-          "pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium transition-all duration-300 " +
-          colorClass;
-        toast.textContent = message;
-        container.appendChild(toast);
-
-        setTimeout(function () {
-          toast.style.opacity = "0";
-          toast.style.transform = "translateY(8px)";
-          setTimeout(function () {
-            if (toast.parentNode) toast.parentNode.removeChild(toast);
-          }, 300);
-        }, 3400);
+      function buildFetchUrl() {
+        const base = (state.gasUrl || DEFAULT_GAS_URL).trim();
+        if (!state.isAdmin) return base;
+        return base + (base.includes("?") ? "&" : "?") + "nocount=1";
       }
 
-      /**
-       * 6. LIVE DATA FETCHING (15s TIMEOUT PROTECTION)
-       */
-      async function fetchLiveNotionData(isManualRefresh) {
+      async function fetchBoardGames(isManualRefresh) {
         state.isLoading = true;
         state.error = null;
-        updateSyncUI();
+        renderLoadingOrError();
+        updateAdminStatus("正在同步最新資料...");
 
         const controller = new AbortController();
-        const timer = setTimeout(function () {
-          controller.abort();
-        }, FETCH_TIMEOUT_MS);
+        const timeoutId = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
         try {
-          const url = (state.apiUrl || DEFAULT_GAS_URL).trim();
-          const response = await fetch(url, {
+          const response = await fetch(buildFetchUrl(), {
             method: "GET",
             redirect: "follow",
             signal: controller.signal,
@@ -869,172 +825,204 @@
           }
 
           const payload = await response.json();
-
           if (payload && payload.ok === false) {
-            throw new Error(payload.error || "GAS 腳本回傳錯誤，請檢查 Notion Token 與資料庫權限。");
+            throw new Error(payload.error || "資料來源回傳錯誤狀態");
           }
 
-          const rawGames = Array.isArray(payload)
-            ? payload
-            : payload && Array.isArray(payload.games)
-              ? payload.games
-              : null;
+          const rawList = Array.isArray(payload) ? payload : Array.isArray(payload.games) ? payload.games : [];
+          state.games = rawList.map(normalizeGame);
+          state.updatedAt = payload && payload.updatedAt ? payload.updatedAt : new Date().toISOString();
 
-          if (!rawGames) {
-            throw new Error("API 回傳格式不符合預期（缺少 games 陣列）。");
+          // 解析每日與總瀏覽人數
+          if (payload && payload.stats && typeof payload.stats === "object") {
+            state.stats = {
+              todayViews: toNumOrNull(
+                payload.stats.today !== undefined ? payload.stats.today : payload.stats.todayViews
+              ),
+              totalViews: toNumOrNull(
+                payload.stats.total !== undefined ? payload.stats.total : payload.stats.totalViews
+              ),
+            };
+          } else if (payload && (payload.dailyViews !== undefined || payload.totalViews !== undefined)) {
+            state.stats = {
+              todayViews: toNumOrNull(payload.dailyViews),
+              totalViews: toNumOrNull(payload.totalViews),
+            };
+          } else {
+            state.stats = { todayViews: null, totalViews: null };
           }
 
-          state.games = rawGames.map(normalizeGame);
-          state.mergedCount =
-            typeof payload.mergedCount === "number"
-              ? payload.mergedCount
-              : state.games.filter((g) => g.merged).length;
-          state.updatedAt = payload.updatedAt || new Date().toISOString();
           state.isLoading = false;
           state.error = null;
-
           renderAll();
 
           if (isManualRefresh) {
-            showToast("同步完成！共載入 " + state.games.length + " 款個人年度桌遊", "success");
+            showToast("已完成資料重新同步（共 " + state.games.length + " 款）", "success");
           }
         } catch (err) {
           state.isLoading = false;
-          if (err && err.name === "AbortError") {
-            state.error = "連線逾時（超過 15 秒）。Google Apps Script 冷啟動有時較慢，請點擊下方「重新載入」再試一次。";
-          } else {
-            state.error =
-              (err && err.message ? err.message : "網路連線異常") +
-              "。請確認 GAS 已部署為「所有人可存取」，或檢查網路狀態後重試。";
-          }
-          renderAll();
-          showToast("同步失敗，請稍後重試", "error");
+          state.error =
+            err && err.name === "AbortError"
+              ? "連線逾時（超過 15 秒），請檢查網路狀態後點擊重新載入。"
+              : (err && err.message) || "無法取得桌遊資料，請稍後再試。";
+          renderLoadingOrError();
+          updateAdminStatus("同步失敗：" + state.error);
         } finally {
-          clearTimeout(timer);
+          clearTimeout(timeoutId);
         }
       }
 
-      /**
-       * 7. RENDERING FUNCTIONS
-       */
-      function updateSyncUI() {
-        const loadingGrid = $("loadingGrid");
-        const errorState = $("errorState");
-        const showcase = $("showcaseContainer");
-        const emptyState = $("emptyState");
-        const yearSection = $("yearControlsSection");
-        const refreshIcon = $("refreshIcon");
-
-        if (refreshIcon) refreshIcon.classList.toggle("animate-spin", state.isLoading);
-
-        // Status Pill
-        const pill = $("statusPill");
-        const dot = $("statusDot");
-        const text = $("statusText");
-
-        if (state.isLoading) {
-          if (loadingGrid) loadingGrid.classList.remove("hidden");
-          if (errorState) errorState.classList.add("hidden");
-          if (showcase) showcase.classList.add("hidden");
-          if (emptyState) emptyState.classList.add("hidden");
-          if (yearSection) yearSection.classList.add("hidden");
-
-          if (pill && dot && text) {
-            pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-900 border border-amber-200/80";
-            dot.className = "w-2 h-2 rounded-full bg-gold animate-pulse";
-            text.textContent = "正在同步 Notion...";
+      /* -------------------------------------------------------
+         5. ADMIN MODE LOGIC
+      ------------------------------------------------------- */
+      function initAdminMode() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("admin") === "1") {
+            state.isAdmin = true;
+            safeStorage.set(STORAGE_KEY_ADMIN, "1");
+          } else if (safeStorage.get(STORAGE_KEY_ADMIN) === "1") {
+            state.isAdmin = true;
           }
-          return;
-        }
+        } catch (_) {}
+        applyAdminBarUI();
+      }
 
-        if (loadingGrid) loadingGrid.classList.add("hidden");
+      function applyAdminBarUI() {
+        const bar = $("adminBar");
+        if (bar) bar.classList.toggle("hidden", !state.isAdmin);
+      }
 
-        if (state.error) {
-          if (errorState) errorState.classList.remove("hidden");
-          if ($("errorMessage")) $("errorMessage").textContent = state.error;
-          if (showcase) showcase.classList.add("hidden");
-          if (emptyState) emptyState.classList.add("hidden");
-          if (yearSection) yearSection.classList.add("hidden");
-          if ($("resultsCount")) $("resultsCount").textContent = "讀取失敗";
+      function updateAdminStatus(text) {
+        const el = $("adminSyncStatus");
+        if (el) el.textContent = text;
+      }
 
-          if (pill && dot && text) {
-            pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-900 border border-red-200/80";
-            dot.className = "w-2 h-2 rounded-full bg-red-600";
-            text.textContent = "連線失敗";
+      /* -------------------------------------------------------
+         6. RENDERING FUNCTIONS
+      ------------------------------------------------------- */
+      function renderLoadingOrError() {
+        const loadingEl = $("loadingState");
+        const errorEl = $("errorState");
+        const emptyEl = $("emptyState");
+        const showcaseEl = $("showcaseContainer");
+
+        if (loadingEl) loadingEl.classList.toggle("hidden", !state.isLoading);
+        if (errorEl) {
+          errorEl.classList.toggle("hidden", state.isLoading || !state.error);
+          if (state.error && $("errorMessage")) {
+            $("errorMessage").textContent = state.error;
           }
-          return;
         }
-
-        if (errorState) errorState.classList.add("hidden");
-
-        if (pill && dot && text) {
-          pill.className = "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-900 border border-emerald-200/80";
-          dot.className = "w-2 h-2 rounded-full bg-emerald-600";
-          text.textContent = "已即時同步 Notion";
+        if (state.isLoading || state.error) {
+          if (emptyEl) emptyEl.classList.add("hidden");
+          if (showcaseEl) showcaseEl.classList.add("hidden");
         }
       }
 
       function renderAll() {
-        updateSyncUI();
+        applyAdminBarUI();
+        renderLoadingOrError();
         if (state.isLoading || state.error) return;
 
-        updateHeaderStats();
+        updateStatsUI();
+        updateAdminStatus("已同步 " + state.games.length + " 款精選桌遊");
         renderYearTabs();
         renderTagPills();
+        renderMechanicPills();
         renderShowcase();
       }
 
-      function updateHeaderStats() {
-        const yearsSet = new Set(state.games.map((g) => g.year));
-        if ($("statYears")) $("statYears").textContent = String(yearsSet.size);
-        if ($("statTotal")) $("statTotal").textContent = String(state.games.length);
-        if ($("statMerged")) $("statMerged").textContent = String(state.mergedCount);
-        if ($("lastUpdatedText")) {
-          $("lastUpdatedText").textContent = "最後同步：" + formatSyncTime(state.updatedAt);
-        }
+      function updateStatsUI() {
+        const yearsSet = new Set(state.games.filter((g) => !g.isClassic && g.year).map((g) => g.year));
+        if ($("statYears")) $("statYears").textContent = yearsSet.size + " 年";
+        if ($("statTotal")) $("statTotal").textContent = state.games.length + " 款";
+
+        const todayText =
+          state.stats.todayViews !== null ? state.stats.todayViews.toLocaleString("zh-Hant") : "--";
+        const totalText =
+          state.stats.totalViews !== null ? state.stats.totalViews.toLocaleString("zh-Hant") : "--";
+
+        if ($("headerTodayViews")) $("headerTodayViews").textContent = todayText;
+        if ($("headerTotalViews")) $("headerTotalViews").textContent = totalText;
+        if ($("footerTodayViews")) $("footerTodayViews").textContent = todayText;
+        if ($("footerTotalViews")) $("footerTotalViews").textContent = totalText;
       }
 
       function renderYearTabs() {
-        const section = $("yearControlsSection");
         const container = $("yearTabsContainer");
-        if (!section || !container) return;
-
-        if (state.games.length === 0) {
-          section.classList.add("hidden");
-          return;
-        }
-        section.classList.remove("hidden");
+        if (!container) return;
 
         const yearCounts = new Map();
-        state.games.forEach(function (g) {
-          yearCounts.set(g.year, (yearCounts.get(g.year) || 0) + 1);
+        let classicCount = 0;
+
+        state.games.forEach((g) => {
+          if (g.isClassic) {
+            classicCount++;
+          } else if (g.year) {
+            yearCounts.set(g.year, (yearCounts.get(g.year) || 0) + 1);
+          }
         });
 
         const sortedYears = Array.from(yearCounts.keys()).sort((a, b) => b - a);
-        if (state.selectedYear !== "all" && !yearCounts.has(Number(state.selectedYear))) {
+
+        if (
+          state.selectedYear !== "all" &&
+          state.selectedYear !== "classic" &&
+          !yearCounts.has(Number(state.selectedYear))
+        ) {
+          state.selectedYear = "all";
+        }
+        if (state.selectedYear === "classic" && classicCount === 0) {
           state.selectedYear = "all";
         }
 
-        const tabs = [{ key: "all", label: "全部年度", count: state.games.length }].concat(
-          sortedYears.map((y) => ({ key: String(y), label: y + " 年度", count: yearCounts.get(y) }))
+        const tabs = [{ key: "all", label: "全部", count: state.games.length, isClassicTab: false }].concat(
+          sortedYears.map((y) => ({
+            key: String(y),
+            label: y + " 年度",
+            count: yearCounts.get(y),
+            isClassicTab: false,
+          }))
         );
 
+        if (classicCount > 0) {
+          tabs.push({
+            key: "classic",
+            label: "經典桌遊",
+            count: classicCount,
+            isClassicTab: true,
+          });
+        }
+
         container.innerHTML = tabs
-          .map(function (tab) {
+          .map((tab) => {
             const active = state.selectedYear === tab.key;
+            const activeClass = tab.isClassicTab
+              ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white border-amber-700 shadow-sm"
+              : "bg-ink text-white border-ink shadow-sm";
+            const inactiveClass = tab.isClassicTab
+              ? "bg-amber-50/80 text-amber-900 border-amber-200 hover:bg-amber-100/80"
+              : "bg-white text-stone-600 border-stone-200/80 hover:bg-cream hover:text-ink";
+
+            const trophyIcon = tab.isClassicTab
+              ? '<svg class="w-3.5 h-3.5 ' +
+                (active ? "text-amber-200" : "text-amber-600") +
+                '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>'
+              : "";
+
             return (
               '<button type="button" data-year="' +
               escapeHtml(tab.key) +
               '" class="year-tab inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all shrink-0 border ' +
-              (active
-                ? "bg-forest text-white border-forest shadow-sm"
-                : "bg-white text-stone-600 border-stone-200/80 hover:bg-cream hover:text-forest") +
+              (active ? activeClass : inactiveClass) +
               '">' +
+              trophyIcon +
               "<span>" +
               escapeHtml(tab.label) +
               "</span>" +
               '<span class="text-[11px] px-1.5 py-0.5 rounded-full ' +
-              (active ? "bg-white/20 text-amber-200" : "bg-stone-100 text-stone-500") +
+              (active ? "bg-white/20 text-amber-100" : "bg-stone-100 text-stone-500") +
               '">' +
               tab.count +
               "</span>" +
@@ -1043,18 +1031,19 @@
           })
           .join("");
 
-        container.querySelectorAll(".year-tab").forEach(function (btn) {
-          btn.addEventListener("click", function () {
+        // Show view mode toggle only when "全部" is selected
+        const viewSwitch = $("viewModeSwitch");
+        if (viewSwitch) {
+          viewSwitch.classList.toggle("hidden", state.selectedYear !== "all");
+        }
+
+        container.querySelectorAll(".year-tab").forEach((btn) => {
+          btn.addEventListener("click", () => {
             state.selectedYear = btn.getAttribute("data-year") || "all";
             renderYearTabs();
             renderShowcase();
           });
         });
-
-        const viewWrapper = $("viewModeWrapper");
-        if (viewWrapper) {
-          viewWrapper.classList.toggle("hidden", state.selectedYear !== "all");
-        }
       }
 
       function renderTagPills() {
@@ -1063,9 +1052,9 @@
         if (!row || !container) return;
 
         const tagCounts = new Map();
-        state.games.forEach(function (g) {
-          (g.tags || []).forEach(function (t) {
-            if (t) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+        state.games.forEach((g) => {
+          (g.tags || []).forEach((t) => {
+            tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
           });
         });
 
@@ -1076,9 +1065,9 @@
         }
         row.classList.remove("hidden");
 
-        const sortedTags = Array.from(tagCounts.entries()).sort(function (a, b) {
-          return b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant");
-        });
+        const sortedTags = Array.from(tagCounts.entries()).sort(
+          (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant")
+        );
 
         if (state.selectedTag !== "all" && !tagCounts.has(state.selectedTag)) {
           state.selectedTag = "all";
@@ -1089,7 +1078,7 @@
         );
 
         container.innerHTML = pills
-          .map(function (pill) {
+          .map((pill) => {
             const active = state.selectedTag === pill.key;
             return (
               '<button type="button" data-tag="' +
@@ -1097,7 +1086,7 @@
               '" class="tag-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 border ' +
               (active
                 ? "bg-terracotta text-white border-terracotta shadow-sm"
-                : "bg-paper text-stone-600 border-stone-200/80 hover:bg-cream hover:text-forest") +
+                : "bg-cream/60 text-stone-700 border-amber-200/70 hover:bg-cream hover:text-terracotta") +
               '">' +
               "<span>" +
               escapeHtml(pill.label) +
@@ -1112,21 +1101,117 @@
           })
           .join("");
 
-        container.querySelectorAll(".tag-pill").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            state.selectedTag = btn.getAttribute("data-tag") || "all";
+        container.querySelectorAll(".tag-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-tag") || "all";
+            state.selectedTag = state.selectedTag === val && val !== "all" ? "all" : val;
             renderTagPills();
             renderShowcase();
           });
         });
       }
 
+      function renderMechanicPills() {
+        const row = $("mechanicsRow");
+        const container = $("mechanicsTagsContainer");
+        if (!row || !container) return;
+
+        const mechCounts = new Map();
+        state.games.forEach((g) => {
+          (g.mechanics || []).forEach((m) => {
+            mechCounts.set(m, (mechCounts.get(m) || 0) + 1);
+          });
+        });
+
+        if (mechCounts.size === 0) {
+          row.classList.add("hidden");
+          state.selectedMechanic = "all";
+          return;
+        }
+        row.classList.remove("hidden");
+
+        const sortedMechs = Array.from(mechCounts.entries()).sort(
+          (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant")
+        );
+
+        if (state.selectedMechanic !== "all" && !mechCounts.has(state.selectedMechanic)) {
+          state.selectedMechanic = "all";
+        }
+
+        const MAX_VISIBLE = 12;
+        const hasOverflow = sortedMechs.length > MAX_VISIBLE;
+        const visibleEntries =
+          hasOverflow && !state.showAllMechanics ? sortedMechs.slice(0, MAX_VISIBLE) : sortedMechs;
+
+        const pills = [{ key: "all", label: "全部機制", count: state.games.length }].concat(
+          visibleEntries.map((entry) => ({ key: entry[0], label: entry[0], count: entry[1] }))
+        );
+
+        let html = pills
+          .map((pill) => {
+            const active = state.selectedMechanic === pill.key;
+            return (
+              '<button type="button" data-mechanic="' +
+              escapeHtml(pill.key) +
+              '" class="mechanic-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all shrink-0 border ' +
+              (active
+                ? "bg-forest text-white border-forest shadow-sm"
+                : "bg-emerald-50/50 text-stone-700 border-emerald-200/80 hover:bg-emerald-50 hover:text-forest") +
+              '">' +
+              "<span>" +
+              escapeHtml(pill.label) +
+              "</span>" +
+              '<span class="text-[10px] font-bold ' +
+              (active ? "text-emerald-200" : "text-stone-400") +
+              '">' +
+              pill.count +
+              "</span>" +
+              "</button>"
+            );
+          })
+          .join("");
+
+        if (hasOverflow) {
+          html +=
+            '<button type="button" id="toggleMechanicsExpandBtn" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold text-forest hover:bg-emerald-50 transition-colors">' +
+            (state.showAllMechanics
+              ? "收合機制 ▲"
+              : "展開更多 (+" + (sortedMechs.length - MAX_VISIBLE) + ") ▼") +
+            "</button>";
+        }
+
+        container.innerHTML = html;
+
+        container.querySelectorAll(".mechanic-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const val = btn.getAttribute("data-mechanic") || "all";
+            state.selectedMechanic = state.selectedMechanic === val && val !== "all" ? "all" : val;
+            renderMechanicPills();
+            renderShowcase();
+          });
+        });
+
+        const toggleBtn = $("toggleMechanicsExpandBtn");
+        if (toggleBtn) {
+          toggleBtn.addEventListener("click", () => {
+            state.showAllMechanics = !state.showAllMechanics;
+            renderMechanicPills();
+          });
+        }
+      }
+
       function getFilteredAndSortedGames() {
         const q = state.searchQuery.trim().toLowerCase();
 
-        const filtered = state.games.filter(function (g) {
-          if (state.selectedYear !== "all" && String(g.year) !== state.selectedYear) return false;
+        const filtered = state.games.filter((g) => {
+          if (state.selectedYear === "classic") {
+            if (!g.isClassic) return false;
+          } else if (state.selectedYear !== "all") {
+            if (g.isClassic || String(g.year) !== state.selectedYear) return false;
+          }
+
           if (state.selectedTag !== "all" && !(g.tags || []).includes(state.selectedTag)) return false;
+          if (state.selectedMechanic !== "all" && !(g.mechanics || []).includes(state.selectedMechanic)) return false;
           if (!matchesPlayerFilter(g.players, state.selectedPlayers)) return false;
 
           if (state.selectedWeight !== "all") {
@@ -1140,8 +1225,9 @@
               g.enTitle,
               g.awardLabel,
               g.review,
-              String(g.year),
+              g.year ? String(g.year) : "經典桌遊",
               (g.tags || []).join(" "),
+              (g.mechanics || []).join(" "),
             ]
               .join(" ")
               .toLowerCase();
@@ -1150,71 +1236,73 @@
           return true;
         });
 
-        filtered.sort(function (a, b) {
+        filtered.sort((a, b) => {
+          if (state.sortBy === "personal-desc") {
+            return (b.personalRating || -1) - (a.personalRating || -1) || (b.bggRating || -1) - (a.bggRating || -1);
+          }
           if (state.sortBy === "bgg-desc") {
             return (b.bggRating || -1) - (a.bggRating || -1) || (b.personalRating || -1) - (a.personalRating || -1);
           }
-          if (state.sortBy === "weight-asc") {
-            const wa = a.weight !== null ? a.weight : 999;
-            const wb = b.weight !== null ? b.weight : 999;
-            return wa - wb || (b.personalRating || -1) - (a.personalRating || -1);
-          }
           if (state.sortBy === "weight-desc") {
-            const wa = a.weight !== null ? a.weight : -1;
-            const wb = b.weight !== null ? b.weight : -1;
-            return wb - wa || (b.personalRating || -1) - (a.personalRating || -1);
+            return (b.weight !== null ? b.weight : -1) - (a.weight !== null ? a.weight : -1);
+          }
+          if (state.sortBy === "weight-asc") {
+            return (a.weight !== null ? a.weight : 999) - (b.weight !== null ? b.weight : 999);
           }
           if (state.sortBy === "name-asc") {
             return (a.enTitle || a.title).localeCompare(b.enTitle || b.title, "en");
           }
-          // Default: personal-desc
+          // Default: Year desc (classic always at the bottom), then Personal Rating desc
+          const ya = a.isClassic ? -1 : a.year || 0;
+          const yb = b.isClassic ? -1 : b.year || 0;
+          if (yb !== ya) return yb - ya;
           return (b.personalRating || -1) - (a.personalRating || -1) || (b.bggRating || -1) - (a.bggRating || -1);
         });
 
         return filtered;
       }
 
-      /**
-       * 8. CARD & COVER MARKUP BUILDERS
-       */
       function buildCoverMarkup(game, heightClass) {
-        const watermarkText = escapeHtml(game.enTitle || game.title);
-
-        const geometricFallback =
-          '<div class="w-full h-full editorial-pattern p-5 flex flex-col justify-end relative overflow-hidden">' +
-          '<div class="absolute -right-4 -top-2 font-serif font-black text-5xl sm:text-6xl text-white/[0.06] select-none pointer-events-none leading-none tracking-tight text-right max-w-[90%] truncate">' +
-          watermarkText +
-          "</div>" +
-          '<div class="relative z-10">' +
-          '<div class="w-8 h-1 rounded-full bg-terracotta mb-2.5"></div>' +
-          '<div class="font-serif font-bold text-lg sm:text-xl text-white leading-snug line-clamp-2">' +
-          escapeHtml(game.title) +
-          "</div>" +
-          (game.enTitle
-            ? '<div class="text-xs text-amber-100/75 font-medium mt-0.5 truncate">' + escapeHtml(game.enTitle) + "</div>"
-            : "") +
-          "</div>" +
-          "</div>";
-
-        if (!game.image) {
-          return '<div class="relative ' + heightClass + ' overflow-hidden">' + geometricFallback + "</div>";
+        if (game.image) {
+          return (
+            '<div class="' +
+            heightClass +
+            ' w-full overflow-hidden bg-stone-200 relative">' +
+            '<img src="' +
+            escapeHtml(game.image) +
+            '" alt="' +
+            escapeHtml(game.title) +
+            '" loading="lazy" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />' +
+            '<div style="display:none" class="w-full h-full bg-gradient-to-br ' +
+            (game.isClassic ? "from-amber-800 via-amber-900 to-stone-900" : "from-stone-800 via-stone-700 to-amber-900/90") +
+            ' p-6 flex-col justify-end text-white">' +
+            '<span class="text-xl font-serif font-bold leading-snug">' +
+            escapeHtml(game.title) +
+            "</span>" +
+            (game.enTitle ? '<span class="text-xs text-stone-300 mt-1 truncate">' + escapeHtml(game.enTitle) + "</span>" : "") +
+            "</div>" +
+            "</div>"
+          );
         }
 
+        const gradient = game.isClassic
+          ? "from-amber-800 via-amber-900 to-stone-900"
+          : "from-stone-800 via-stone-700 to-amber-900/90";
+
         return (
-          '<div class="relative ' +
+          '<div class="' +
           heightClass +
-          ' overflow-hidden bg-forest">' +
-          '<img src="' +
-          escapeHtml(game.image) +
-          '" alt="' +
+          " w-full bg-gradient-to-br " +
+          gradient +
+          ' p-6 flex flex-col justify-end text-white relative overflow-hidden">' +
+          '<div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/5"></div>' +
+          '<div class="absolute right-8 top-6 w-12 h-12 rounded-full bg-white/5"></div>' +
+          '<span class="text-xl sm:text-2xl font-serif font-bold leading-snug relative z-10">' +
           escapeHtml(game.title) +
-          '" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
-          '<div style="display:none" class="w-full h-full editorial-pattern p-5 flex-col justify-end relative overflow-hidden">' +
-          '<div class="font-serif font-bold text-lg text-white leading-snug">' +
-          escapeHtml(game.title) +
-          "</div>" +
-          "</div>" +
-          '<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none"></div>' +
+          "</span>" +
+          (game.enTitle
+            ? '<span class="text-xs text-stone-300 mt-1 truncate relative z-10">' + escapeHtml(game.enTitle) + "</span>"
+            : "") +
           "</div>"
         );
       }
@@ -1224,26 +1312,45 @@
         const meaningfulReview = getMeaningfulReview(game);
 
         const tagsHtml = (game.tags || [])
-          .slice(0, 4)
-          .map(function (t) {
-            return (
-              '<span class="px-2 py-0.5 rounded-md bg-paper text-stone-600 border border-stone-200/80 text-[11px] font-medium">' +
+          .slice(0, 3)
+          .map(
+            (t) =>
+              '<button type="button" data-card-tag="' +
               escapeHtml(t) +
-              "</span>"
-            );
-          })
+              '" class="card-tag-btn px-2 py-0.5 rounded-md bg-cream/70 text-stone-700 border border-amber-200/70 hover:bg-terracotta hover:text-white hover:border-terracotta transition-colors text-[11px] font-medium">' +
+              escapeHtml(t) +
+              "</button>"
+          )
           .join("");
+
+        const mechanicsHtml = (game.mechanics || [])
+          .slice(0, 3)
+          .map(
+            (m) =>
+              '<button type="button" data-card-mechanic="' +
+              escapeHtml(m) +
+              '" class="card-mechanic-btn inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50/70 text-forest border border-emerald-200/80 hover:bg-forest hover:text-white transition-colors text-[11px] font-medium">' +
+              escapeHtml(m) +
+              "</button>"
+          )
+          .join("");
+
+        const badgeClass = game.isClassic
+          ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white"
+          : "bg-stone-900/90 text-white";
 
         return (
           '<article data-game-id="' +
           escapeHtml(game.id) +
-          '" class="game-card group bg-white rounded-2xl overflow-hidden shadow-editorial hover:shadow-editorialHover border border-stone-200/80 transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1">' +
-          /* Cover Section */
+          '" class="game-card group bg-white rounded-2xl overflow-hidden shadow-editorial hover:shadow-editorialHover border ' +
+          (game.isClassic ? "border-amber-200/90" : "border-stone-200/80") +
+          ' transition-all duration-300 flex flex-col cursor-pointer hover:-translate-y-1">' +
           '<div class="relative">' +
           buildCoverMarkup(game, "h-44 sm:h-48") +
-          /* Top-Left Badges: AwardLabel & Owned */
           '<div class="absolute top-3 left-3 flex flex-wrap items-center gap-1.5 z-10">' +
-          '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-forest/90 text-white backdrop-blur-sm shadow-sm">' +
+          '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-sm shadow-sm ' +
+          badgeClass +
+          '">' +
           escapeHtml(game.awardLabel) +
           "</span>" +
           (game.owned
@@ -1252,7 +1359,6 @@
               "已收藏</span>"
             : "") +
           "</div>" +
-          /* Top-Right Personal Rating Badge (/10) */
           '<div class="absolute top-3 right-3 z-10 inline-flex items-baseline gap-0.5 px-2.5 py-1 rounded-full bg-white/95 text-terracotta shadow-sm border border-amber-200/80">' +
           '<span class="text-[10px] font-bold text-stone-500 mr-0.5">個人</span>' +
           '<span class="text-sm font-serif font-black">' +
@@ -1261,31 +1367,25 @@
           '<span class="text-[10px] font-semibold text-stone-400">/10</span>' +
           "</div>" +
           "</div>" +
-          /* Card Body */
           '<div class="p-5 flex-1 flex flex-col">' +
-          /* Title */
           '<div class="mb-3">' +
-          '<h3 class="text-lg font-serif font-bold text-forest group-hover:text-terracotta transition-colors leading-snug">' +
+          '<h3 class="text-lg font-serif font-bold text-ink group-hover:text-terracotta transition-colors leading-snug">' +
           escapeHtml(game.title) +
           "</h3>" +
           (game.enTitle
             ? '<p class="text-xs text-stone-400 font-medium mt-0.5 truncate">' + escapeHtml(game.enTitle) + "</p>"
             : "") +
           "</div>" +
-          /* Ratings & Specs Strip */
           '<div class="flex flex-wrap items-center gap-2 mb-3.5 pb-3 border-b border-stone-100 text-xs">' +
-          /* BGG Rating */
-          '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-paper border border-stone-200/80 font-semibold text-forest">' +
+          '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-paper border border-stone-200/80 font-semibold text-ink">' +
           '<span class="text-[10px] text-stone-400 font-medium">BGG</span> ' +
           (game.bggRating !== null ? escapeHtml(game.bggRating.toFixed(1).replace(/\.0$/, "")) : "—") +
           "</span>" +
-          /* Weight Badge */
           '<span class="inline-flex items-center px-2 py-1 rounded-lg border font-medium ' +
           wMeta.badgeClass +
           '">' +
           escapeHtml(wMeta.label) +
           "</span>" +
-          /* Players */
           (game.players
             ? '<span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-paper border border-stone-200/80 text-stone-600 font-medium">' +
               '<svg class="w-3.5 h-3.5 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>' +
@@ -1293,21 +1393,45 @@
               "</span>"
             : "") +
           "</div>" +
-          /* Review Snippet (Only if meaningful) */
           (meaningfulReview
-            ? '<p class="text-xs sm:text-sm text-stone-600 leading-relaxed line-clamp-3 mb-4 flex-1">' +
+            ? '<p class="text-xs sm:text-sm text-stone-600 leading-relaxed line-clamp-3 mb-3.5 flex-1">' +
               escapeHtml(meaningfulReview) +
               "</p>"
             : '<div class="flex-1"></div>') +
-          /* Footer Tags & Details Link */
-          '<div class="flex flex-wrap items-center justify-between gap-2 pt-1 mt-auto">' +
+          (mechanicsHtml ? '<div class="flex flex-wrap gap-1.5 mb-2.5">' + mechanicsHtml + "</div>" : "") +
+          '<div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-stone-100 mt-auto">' +
           '<div class="flex flex-wrap gap-1.5">' +
-          (tagsHtml || '<span class="text-[11px] text-stone-400">未分類標籤</span>') +
+          (tagsHtml || '<span class="text-[11px] text-stone-400">未分類類型</span>') +
           "</div>" +
           '<span class="text-xs font-semibold text-terracotta group-hover:translate-x-0.5 transition-transform shrink-0 ml-auto">查看詳情 →</span>' +
           "</div>" +
           "</div>" +
           "</article>"
+        );
+      }
+
+      function buildClassicSectionMarkup(classicGames) {
+        if (!classicGames || classicGames.length === 0) return "";
+        return (
+          '<div class="space-y-5 pt-4">' +
+          '<div class="rounded-2xl bg-gradient-to-r from-amber-50 via-cream to-paper border border-amber-200/90 p-5 flex items-center gap-3.5 shadow-sm">' +
+          '<div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-600 to-amber-800 text-white flex items-center justify-center shadow-sm shrink-0">' +
+          '<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>' +
+          "</div>" +
+          "<div>" +
+          '<div class="flex items-center gap-2">' +
+          '<h2 class="text-xl sm:text-2xl font-serif font-bold text-amber-950">經典桌遊殿堂</h2>' +
+          '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-600 text-white">' +
+          classicGames.length +
+          " 款</span>" +
+          "</div>" +
+          '<p class="text-xs sm:text-sm text-amber-900/70 font-medium mt-0.5">歷久彌新・百玩不膩的必收經典</p>' +
+          "</div>" +
+          "</div>" +
+          '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' +
+          classicGames.map(buildCardMarkup).join("") +
+          "</div>" +
+          "</div>"
         );
       }
 
@@ -1324,15 +1448,12 @@
           state.selectedYear !== "all" ||
           state.searchQuery.trim() !== "" ||
           state.selectedTag !== "all" ||
+          state.selectedMechanic !== "all" ||
           state.selectedPlayers !== "all" ||
           state.selectedWeight !== "all";
 
-        if (resultsCount) {
-          resultsCount.textContent = "共顯示 " + list.length + " 款個人年度桌遊";
-        }
-        if (resetBtn) {
-          resetBtn.classList.toggle("hidden", !hasActiveFilter);
-        }
+        if (resultsCount) resultsCount.textContent = "共顯示 " + list.length + " 款精選桌遊";
+        if (resetBtn) resetBtn.classList.toggle("hidden", !hasActiveFilter);
 
         if (list.length === 0) {
           container.classList.add("hidden");
@@ -1344,22 +1465,26 @@
         if (emptyState) emptyState.classList.add("hidden");
         container.classList.remove("hidden");
 
-        // Timeline Grouped Mode (when viewing all years & timeline mode is active)
-        if (state.selectedYear === "all" && state.viewMode === "timeline") {
+        const regularGames = list.filter((g) => !g.isClassic);
+        const classicGames = list.filter((g) => g.isClassic);
+
+        if (state.selectedYear === "classic") {
+          container.innerHTML = buildClassicSectionMarkup(classicGames);
+        } else if (state.selectedYear === "all" && state.viewMode === "timeline") {
           const grouped = new Map();
-          list.forEach(function (g) {
+          regularGames.forEach((g) => {
             if (!grouped.has(g.year)) grouped.set(g.year, []);
             grouped.get(g.year).push(g);
           });
 
           const years = Array.from(grouped.keys()).sort((a, b) => b - a);
-          container.innerHTML = years
-            .map(function (year) {
+          const yearsHtml = years
+            .map((year) => {
               const items = grouped.get(year);
               return (
                 '<div class="space-y-4">' +
                 '<div class="flex items-center gap-3">' +
-                '<h2 class="text-2xl font-serif font-bold text-forest">' +
+                '<h2 class="text-2xl font-serif font-bold text-ink">' +
                 year +
                 " 年度推薦</h2>" +
                 '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cream text-terracotta border border-stone-200">' +
@@ -1374,17 +1499,45 @@
               );
             })
             .join("");
+
+          container.innerHTML = yearsHtml + buildClassicSectionMarkup(classicGames);
         } else {
-          // Flat Grid Mode
-          container.innerHTML =
-            '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' +
-            list.map(buildCardMarkup).join("") +
-            "</div>";
+          const regularHtml =
+            regularGames.length > 0
+              ? '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' +
+                regularGames.map(buildCardMarkup).join("") +
+                "</div>"
+              : "";
+          container.innerHTML = regularHtml + buildClassicSectionMarkup(classicGames);
         }
 
-        // Bind card click events
-        container.querySelectorAll(".game-card").forEach(function (card) {
-          card.addEventListener("click", function () {
+        // Bind quick-filter tag buttons on cards
+        container.querySelectorAll(".card-tag-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const tag = btn.getAttribute("data-card-tag");
+            if (!tag) return;
+            state.selectedTag = state.selectedTag === tag ? "all" : tag;
+            renderTagPills();
+            renderShowcase();
+          });
+        });
+
+        // Bind quick-filter mechanic buttons on cards
+        container.querySelectorAll(".card-mechanic-btn").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const mech = btn.getAttribute("data-card-mechanic");
+            if (!mech) return;
+            state.selectedMechanic = state.selectedMechanic === mech ? "all" : mech;
+            renderMechanicPills();
+            renderShowcase();
+          });
+        });
+
+        // Bind card detail modal click
+        container.querySelectorAll(".game-card").forEach((card) => {
+          card.addEventListener("click", () => {
             const id = card.getAttribute("data-game-id");
             const found = state.games.find((g) => g.id === id);
             if (found) openDetailModal(found);
@@ -1392,9 +1545,9 @@
         });
       }
 
-      /**
-       * 9. DETAIL MODAL
-       */
+      /* -------------------------------------------------------
+         7. DETAIL MODAL & SETTINGS MODAL
+      ------------------------------------------------------- */
       function openDetailModal(game) {
         const modal = $("detailModal");
         if (!modal) return;
@@ -1405,41 +1558,93 @@
         if ($("modalCoverContainer")) {
           $("modalCoverContainer").innerHTML = buildCoverMarkup(game, "h-full w-full");
         }
-        if ($("modalAwardBadge")) $("modalAwardBadge").textContent = game.awardLabel;
+        if ($("modalAwardBadge")) {
+          $("modalAwardBadge").textContent = game.awardLabel;
+          $("modalAwardBadge").className =
+            "px-2.5 py-0.5 rounded-full text-xs font-bold " +
+            (game.isClassic ? "bg-gradient-to-r from-amber-600 to-amber-700 text-white" : "bg-ink text-white");
+        }
         if ($("modalOwnedBadge")) $("modalOwnedBadge").classList.toggle("hidden", !game.owned);
-        if ($("modalMergedBadge")) $("modalMergedBadge").classList.toggle("hidden", !game.merged);
+        if ($("modalPlayDateBadge")) {
+          $("modalPlayDateBadge").classList.toggle("hidden", !game.playDate);
+          $("modalPlayDateBadge").textContent = game.playDate ? "遊玩日期：" + game.playDate : "";
+        }
 
         if ($("modalTitle")) $("modalTitle").textContent = game.title;
         if ($("modalEnTitle")) $("modalEnTitle").textContent = game.enTitle || "";
+
         if ($("modalPersonalRating")) {
-          $("modalPersonalRating").textContent =
-            game.personalRating !== null ? String(game.personalRating) : "—";
+          $("modalPersonalRating").textContent = game.personalRating !== null ? String(game.personalRating) : "—";
         }
-
-        if ($("modalBgg")) {
-          $("modalBgg").textContent = game.bggRating !== null ? game.bggRating.toFixed(1) : "—";
+        if ($("modalBggRating")) {
+          $("modalBggRating").textContent =
+            game.bggRating !== null ? game.bggRating.toFixed(1).replace(/\.0$/, "") : "—";
         }
-        if ($("modalWeight")) $("modalWeight").textContent = wMeta.label;
+        if ($("modalWeightBadge")) {
+          $("modalWeightBadge").textContent = wMeta.label;
+          $("modalWeightBadge").className =
+            "inline-block px-2 py-0.5 rounded-lg text-xs font-semibold border " + wMeta.badgeClass;
+        }
         if ($("modalPlayers")) $("modalPlayers").textContent = game.players || "—";
-        if ($("modalPlayDate")) $("modalPlayDate").textContent = game.playDate || "—";
 
+        // Clickable Tags in Modal
         if ($("modalTags")) {
-          $("modalTags").innerHTML =
-            game.tags.length > 0
-              ? game.tags
-                  .map(
-                    (t) =>
-                      '<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-paper text-forest border border-stone-200">' +
-                      escapeHtml(t) +
-                      "</span>"
-                  )
-                  .join("")
-              : '<span class="text-xs text-stone-400">尚未設定遊戲類型標籤</span>';
+          if (game.tags.length > 0) {
+            $("modalTags").innerHTML = game.tags
+              .map(
+                (t) =>
+                  '<button type="button" data-modal-tag="' +
+                  escapeHtml(t) +
+                  '" class="modal-tag-btn px-2.5 py-1 rounded-full text-xs font-medium bg-cream/70 text-stone-700 border border-amber-200/80 hover:bg-terracotta hover:text-white transition-colors">' +
+                  escapeHtml(t) +
+                  "</button>"
+              )
+              .join("");
+
+            $("modalTags").querySelectorAll(".modal-tag-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                state.selectedTag = btn.getAttribute("data-modal-tag") || "all";
+                closeDetailModal();
+                renderTagPills();
+                renderShowcase();
+              });
+            });
+          } else {
+            $("modalTags").innerHTML = '<span class="text-xs text-stone-400">尚未設定遊戲類型</span>';
+          }
+        }
+
+        // Clickable Mechanics in Modal
+        if ($("modalMechanicsWrapper") && $("modalMechanics")) {
+          if (game.mechanics.length > 0) {
+            $("modalMechanicsWrapper").classList.remove("hidden");
+            $("modalMechanics").innerHTML = game.mechanics
+              .map(
+                (m) =>
+                  '<button type="button" data-modal-mech="' +
+                  escapeHtml(m) +
+                  '" class="modal-mech-btn px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-forest border border-emerald-200/80 hover:bg-forest hover:text-white transition-colors">' +
+                  escapeHtml(m) +
+                  "</button>"
+              )
+              .join("");
+
+            $("modalMechanics").querySelectorAll(".modal-mech-btn").forEach((btn) => {
+              btn.addEventListener("click", () => {
+                state.selectedMechanic = btn.getAttribute("data-modal-mech") || "all";
+                closeDetailModal();
+                renderMechanicPills();
+                renderShowcase();
+              });
+            });
+          } else {
+            $("modalMechanicsWrapper").classList.add("hidden");
+            $("modalMechanics").innerHTML = "";
+          }
         }
 
         if ($("modalReview")) {
-          $("modalReview").textContent =
-            meaningfulReview || "尚未撰寫詳細遊玩心得，可於 Notion 資料庫中補充。";
+          $("modalReview").textContent = meaningfulReview || "暫無詳細文字心得。";
         }
 
         modal.classList.remove("hidden");
@@ -1452,30 +1657,23 @@
         document.body.style.overflow = "";
       }
 
-      /**
-       * 10. SETTINGS MODAL
-       */
       function openSettingsModal() {
         const modal = $("settingsModal");
         if (!modal) return;
-        if ($("apiUrlInput")) $("apiUrlInput").value = state.apiUrl || DEFAULT_GAS_URL;
+        if ($("gasUrlInput")) $("gasUrlInput").value = state.gasUrl;
         modal.classList.remove("hidden");
-        document.body.style.overflow = "hidden";
       }
 
       function closeSettingsModal() {
         const modal = $("settingsModal");
         if (modal) modal.classList.add("hidden");
-        document.body.style.overflow = "";
       }
 
-      /**
-       * 11. FILTERS RESET & EVENT BINDINGS
-       */
       function resetAllFilters() {
         state.selectedYear = "all";
         state.searchQuery = "";
         state.selectedTag = "all";
+        state.selectedMechanic = "all";
         state.selectedPlayers = "all";
         state.selectedWeight = "all";
 
@@ -1486,148 +1684,157 @@
 
         renderYearTabs();
         renderTagPills();
+        renderMechanicPills();
         renderShowcase();
       }
 
-      function updateViewModeUI() {
-        const timelineBtn = $("viewTimelineBtn");
-        const gridBtn = $("viewGridBtn");
-        const isTimeline = state.viewMode === "timeline";
-
-        if (timelineBtn) {
-          timelineBtn.className =
-            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all " +
-            (isTimeline ? "bg-forest text-white shadow-sm" : "text-stone-600 hover:text-forest");
-        }
-        if (gridBtn) {
-          gridBtn.className =
-            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all " +
-            (!isTimeline ? "bg-forest text-white shadow-sm" : "text-stone-600 hover:text-forest");
-        }
-      }
-
+      /* -------------------------------------------------------
+         8. EVENT BINDINGS & INIT
+      ------------------------------------------------------- */
       function bindEvents() {
-        if ($("searchInput")) {
-          $("searchInput").addEventListener("input", function (e) {
-            state.searchQuery = e.target.value || "";
-            if ($("clearSearchBtn")) {
-              $("clearSearchBtn").classList.toggle("hidden", state.searchQuery.length === 0);
+        // Footer year
+        if ($("footerYear")) $("footerYear").textContent = String(new Date().getFullYear());
+
+        // Secret 5-tap on Dice Logo within 3 seconds
+        if ($("diceLogoBtn")) {
+          $("diceLogoBtn").addEventListener("click", () => {
+            state.diceTapCount++;
+            clearTimeout(state.diceTapTimer);
+            if (state.diceTapCount >= 5) {
+              state.diceTapCount = 0;
+              state.isAdmin = !state.isAdmin;
+              if (state.isAdmin) {
+                safeStorage.set(STORAGE_KEY_ADMIN, "1");
+                showToast("已開啟站長管理模式", "success");
+              } else {
+                safeStorage.remove(STORAGE_KEY_ADMIN);
+                showToast("已退出站長管理模式", "info");
+              }
+              applyAdminBarUI();
+            } else {
+              state.diceTapTimer = setTimeout(() => {
+                state.diceTapCount = 0;
+              }, 3000);
             }
+          });
+        }
+
+        // Admin bar buttons
+        if ($("adminSyncBtn")) {
+          $("adminSyncBtn").addEventListener("click", () => fetchBoardGames(true));
+        }
+        if ($("adminSettingsBtn")) {
+          $("adminSettingsBtn").addEventListener("click", openSettingsModal);
+        }
+        if ($("adminExitBtn")) {
+          $("adminExitBtn").addEventListener("click", () => {
+            state.isAdmin = false;
+            safeStorage.remove(STORAGE_KEY_ADMIN);
+            applyAdminBarUI();
+            showToast("已退出站長管理模式", "info");
+          });
+        }
+
+        // Settings modal buttons
+        if ($("closeSettingsModalBtn")) {
+          $("closeSettingsModalBtn").addEventListener("click", closeSettingsModal);
+        }
+        if ($("resetDefaultUrlBtn")) {
+          $("resetDefaultUrlBtn").addEventListener("click", () => {
+            if ($("gasUrlInput")) $("gasUrlInput").value = DEFAULT_GAS_URL;
+          });
+        }
+        if ($("saveSettingsBtn")) {
+          $("saveSettingsBtn").addEventListener("click", () => {
+            const val = ($("gasUrlInput") ? $("gasUrlInput").value : "").trim();
+            state.gasUrl = val || DEFAULT_GAS_URL;
+            if (val) {
+              safeStorage.set(STORAGE_KEY_URL, val);
+            } else {
+              safeStorage.remove(STORAGE_KEY_URL);
+            }
+            closeSettingsModal();
+            fetchBoardGames(true);
+          });
+        }
+
+        // View mode toggle
+        if ($("viewTimelineBtn") && $("viewGridBtn")) {
+          $("viewTimelineBtn").addEventListener("click", () => {
+            state.viewMode = "timeline";
+            $("viewTimelineBtn").className =
+              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-ink shadow-sm";
+            $("viewGridBtn").className =
+              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-stone-500 hover:text-ink";
+            renderShowcase();
+          });
+          $("viewGridBtn").addEventListener("click", () => {
+            state.viewMode = "grid";
+            $("viewGridBtn").className =
+              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-ink shadow-sm";
+            $("viewTimelineBtn").className =
+              "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-stone-500 hover:text-ink";
             renderShowcase();
           });
         }
 
-        if ($("clearSearchBtn")) {
-          $("clearSearchBtn").addEventListener("click", function () {
-            state.searchQuery = "";
-            if ($("searchInput")) {
-              $("searchInput").value = "";
-              $("searchInput").focus();
+        // Search input
+        if ($("searchInput")) {
+          $("searchInput").addEventListener("input", (e) => {
+            state.searchQuery = e.target.value || "";
+            if ($("clearSearchBtn")) {
+              $("clearSearchBtn").classList.toggle("hidden", state.searchQuery === "");
             }
+            renderShowcase();
+          });
+        }
+        if ($("clearSearchBtn")) {
+          $("clearSearchBtn").addEventListener("click", () => {
+            state.searchQuery = "";
+            if ($("searchInput")) $("searchInput").value = "";
             $("clearSearchBtn").classList.add("hidden");
             renderShowcase();
           });
         }
 
+        // Dropdown filters
         if ($("playersSelect")) {
-          $("playersSelect").addEventListener("change", function (e) {
+          $("playersSelect").addEventListener("change", (e) => {
             state.selectedPlayers = e.target.value;
             renderShowcase();
           });
         }
-
         if ($("weightSelect")) {
-          $("weightSelect").addEventListener("change", function (e) {
+          $("weightSelect").addEventListener("change", (e) => {
             state.selectedWeight = e.target.value;
             renderShowcase();
           });
         }
-
         if ($("sortSelect")) {
-          $("sortSelect").addEventListener("change", function (e) {
+          $("sortSelect").addEventListener("change", (e) => {
             state.sortBy = e.target.value;
             renderShowcase();
           });
         }
 
-        if ($("viewTimelineBtn")) {
-          $("viewTimelineBtn").addEventListener("click", function () {
-            state.viewMode = "timeline";
-            updateViewModeUI();
-            renderShowcase();
-          });
-        }
-
-        if ($("viewGridBtn")) {
-          $("viewGridBtn").addEventListener("click", function () {
-            state.viewMode = "grid";
-            updateViewModeUI();
-            renderShowcase();
-          });
-        }
-
+        // Reset & Retry buttons
         if ($("resetFiltersBtn")) $("resetFiltersBtn").addEventListener("click", resetAllFilters);
         if ($("emptyResetBtn")) $("emptyResetBtn").addEventListener("click", resetAllFilters);
+        if ($("retryFetchBtn")) $("retryFetchBtn").addEventListener("click", () => fetchBoardGames(true));
 
-        if ($("refreshBtn")) {
-          $("refreshBtn").addEventListener("click", function () {
-            fetchLiveNotionData(true);
-          });
-        }
-
-        if ($("errorRetryBtn")) {
-          $("errorRetryBtn").addEventListener("click", function () {
-            fetchLiveNotionData(true);
-          });
-        }
-        if ($("errorSettingsBtn")) {
-          $("errorSettingsBtn").addEventListener("click", openSettingsModal);
-        }
-
-        // Detail Modal
+        // Detail modal close events
         if ($("closeDetailModalBtn")) $("closeDetailModalBtn").addEventListener("click", closeDetailModal);
         if ($("detailModal")) {
-          $("detailModal").addEventListener("click", function (e) {
+          $("detailModal").addEventListener("click", (e) => {
             if (e.target === $("detailModal")) closeDetailModal();
           });
         }
-
-        // Settings Modal
-        if ($("openSettingsBtn")) $("openSettingsBtn").addEventListener("click", openSettingsModal);
-        if ($("closeSettingsBtn")) $("closeSettingsBtn").addEventListener("click", closeSettingsModal);
-        if ($("cancelSettingsBtn")) $("cancelSettingsBtn").addEventListener("click", closeSettingsModal);
         if ($("settingsModal")) {
-          $("settingsModal").addEventListener("click", function (e) {
+          $("settingsModal").addEventListener("click", (e) => {
             if (e.target === $("settingsModal")) closeSettingsModal();
           });
         }
-
-        if ($("saveAndSyncBtn")) {
-          $("saveAndSyncBtn").addEventListener("click", function () {
-            const val = ($("apiUrlInput") ? $("apiUrlInput").value : "").trim();
-            if (!val) {
-              state.apiUrl = DEFAULT_GAS_URL;
-              safeStorage.removeItem(STORAGE_KEY_URL);
-            } else {
-              state.apiUrl = val;
-              safeStorage.setItem(STORAGE_KEY_URL, val);
-            }
-            closeSettingsModal();
-            fetchLiveNotionData(true);
-          });
-        }
-
-        if ($("restoreDefaultUrlBtn")) {
-          $("restoreDefaultUrlBtn").addEventListener("click", function () {
-            state.apiUrl = DEFAULT_GAS_URL;
-            safeStorage.removeItem(STORAGE_KEY_URL);
-            if ($("apiUrlInput")) $("apiUrlInput").value = DEFAULT_GAS_URL;
-            closeSettingsModal();
-            fetchLiveNotionData(true);
-          });
-        }
-
-        document.addEventListener("keydown", function (e) {
+        document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
             closeDetailModal();
             closeSettingsModal();
@@ -1635,21 +1842,10 @@
         });
       }
 
-      /**
-       * 12. INITIALIZATION
-       */
-      function init() {
-        if ($("footerYear")) $("footerYear").textContent = String(new Date().getFullYear());
-        bindEvents();
-        updateViewModeUI();
-        fetchLiveNotionData(false);
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", init);
-      } else {
-        init();
-      }
+      // Start App
+      initAdminMode();
+      bindEvents();
+      fetchBoardGames(false);
     })();
   </script>
 </body>
