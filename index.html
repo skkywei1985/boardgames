@@ -3,15 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>年度桌遊精選 | skkywei</title>
-  <meta name="description" content="skkywei 的私房桌遊推薦清單，收錄各年度精選、經典桌遊殿堂、互動式今晚玩什麼推薦器與跨年度回顧。" />
-  <meta property="og:title" content="年度桌遊精選 | skkywei" />
-  <meta property="og:description" content="私房嚴選各年度最值得開團與收藏的桌上遊戲清單，支援人數、重度與遊戲機制快速篩選。" />
-  <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f5c518'/%3E%3Ccircle cx='21' cy='21' r='6' fill='%231d1a22'/%3E%3Ccircle cx='43' cy='21' r='6' fill='%231d1a22'/%3E%3Ccircle cx='21' cy='43' r='6' fill='%231d1a22'/%3E%3Ccircle cx='43' cy='43' r='6' fill='%231d1a22'/%3E%3C/svg%3E" />
+  <title>年度桌遊精選 · by skkywei</title>
+  <meta name="description" content="一個桌遊人的私房推薦清單，依年份收錄值得開團與收藏的桌上遊戲，附個人評分、上手難度、心得與跨年度回顧。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: light dark;
@@ -23,8 +19,11 @@
       --sun: #f5c518;
       --red: #e8423a;
       --teal: #127a86;
-      --gold: #d97706;
-      --ink2: #1d1a22;
+      --ink-dark: #1d1a22;
+      --gold-bg: light-dark(#fffbeb, #262015);
+      --gold-line: light-dark(#f2d06b, #5a4618);
+      --highlight-bg: light-dark(#fff9e6, #2b2416);
+      --highlight-line: light-dark(#f3d36a, #5c4918);
     }
 
     * {
@@ -45,7 +44,7 @@
     }
 
     h1, h2, h3, h4 {
-      line-height: 1.2;
+      line-height: 1.15;
       margin: 0;
     }
 
@@ -64,27 +63,34 @@
       outline-offset: 2px;
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     .wrap {
       max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* ==================== 導覽列 ==================== */
+    /* ==================== 頂部導覽列 ==================== */
     .nav {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       background: rgba(29, 26, 34, 0.94);
       backdrop-filter: blur(10px);
-      color: #ffffff;
+      color: #fff;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav .wrap {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       min-height: 60px;
       flex-wrap: wrap;
     }
@@ -97,7 +103,7 @@
       gap: 10px;
       margin-right: auto;
       text-decoration: none;
-      color: #ffffff;
+      color: #fff;
     }
 
     .die {
@@ -113,20 +119,19 @@
     }
 
     .die i {
-      background: #1d1a22;
+      background: var(--ink-dark);
       border-radius: 50%;
     }
 
-    .author-pill {
+    .author-badge {
+      font-family: "Outfit", sans-serif;
       font-size: 12px;
       font-weight: 700;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
-      background: rgba(245, 197, 24, 0.16);
-      color: var(--sun);
-      border: 1px solid rgba(245, 197, 24, 0.35);
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      letter-spacing: 0.02em;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--sun);
+      letter-spacing: 0.03em;
     }
 
     .nav-links {
@@ -136,13 +141,13 @@
     }
 
     .nav-links a {
-      color: #ffffff;
+      color: #fff;
       text-decoration: none;
-      opacity: 0.85;
+      opacity: 0.86;
       font-size: 15px;
       font-weight: 500;
       position: relative;
-      padding: 4px 0;
+      padding: 6px 0;
     }
 
     .nav-links a::after {
@@ -150,7 +155,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -2px;
+      bottom: 0;
       height: 2px;
       background: var(--sun);
       transform: scaleX(0);
@@ -165,15 +170,24 @@
       transform: scaleX(1);
     }
 
-    /* ==================== Hero 區塊 ==================== */
+    /* ==================== Hero 桌遊盒主視覺 ==================== */
     .hero {
       position: relative;
       overflow: hidden;
       background:
         radial-gradient(circle at 1px 1px, rgba(29, 26, 34, 0.09) 1.2px, transparent 0) 0 0 / 18px 18px,
         var(--sun);
-      color: #1d1a22;
+      color: var(--ink-dark);
       padding: 56px 0 64px;
+    }
+
+    .hero-art {
+      position: absolute;
+      width: 300px;
+      left: calc(50% - 310px);
+      bottom: -36px;
+      opacity: 0.92;
+      pointer-events: none;
     }
 
     .hero .wrap {
@@ -185,51 +199,40 @@
       align-items: center;
     }
 
-    .art {
-      position: absolute;
-      width: 300px;
-      left: calc(50% - 300px);
-      bottom: -34px;
-      opacity: 0.92;
-      pointer-events: none;
-    }
-
     .hero h1 {
-      font-size: clamp(34px, 5vw, 54px);
+      font-size: clamp(34px, 5.2vw, 54px);
       font-weight: 900;
       letter-spacing: -0.02em;
     }
 
-    .hero p {
+    .hero-sub {
       font-size: 17px;
-      max-width: 30em;
+      max-width: 29em;
       margin: 14px 0 26px;
       color: #3a3440;
     }
 
     .stats {
-      display: flex;
-      gap: 0;
-      background: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(6px);
-      border-radius: 16px;
-      padding: 16px 8px;
-      width: fit-content;
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(4px);
+      border-radius: 18px;
+      padding: 14px 8px;
       max-width: 100%;
     }
 
-    .stats div {
+    .stats > div {
       padding: 0 24px;
       border-left: 1px solid rgba(29, 26, 34, 0.14);
     }
 
-    .stats div:first-child {
+    .stats > div:first-child {
       border-left: 0;
     }
 
     .stats b {
       display: block;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
       font-size: 36px;
       font-weight: 800;
       line-height: 1.05;
@@ -241,19 +244,19 @@
       font-weight: 500;
     }
 
-    /* 今晚玩什麼推薦器 */
+    /* 今晚玩什麼卡片 */
     .picker {
-      background: #1d1a22;
-      color: #ffffff;
+      background: var(--ink-dark);
+      color: #fff;
       border-radius: 22px;
       padding: 24px;
+      box-shadow: 0 28px 56px -20px rgba(29, 26, 34, 0.55), 8px 8px 0 var(--red);
       border: 1px solid #3a3440;
-      box-shadow: 0 30px 60px -20px rgba(29, 26, 34, 0.55), 8px 8px 0 var(--red);
     }
 
     .picker h2 {
       font-size: 24px;
-      font-weight: 800;
+      font-weight: 900;
       margin-bottom: 16px;
     }
 
@@ -275,14 +278,14 @@
     }
 
     .chips button {
-      min-height: 42px;
-      padding: 0 16px;
+      min-height: 40px;
+      padding: 0 15px;
       border-radius: 999px;
       border: 2px solid #4a4452;
       background: transparent;
-      color: #ffffff;
+      color: #fff;
       font-size: 15px;
-      transition: background 0.15s, border-color 0.15s;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
     .chips button:hover {
@@ -292,32 +295,37 @@
     .chips button[aria-pressed="true"] {
       background: var(--sun);
       border-color: var(--sun);
-      color: #1d1a22;
+      color: var(--ink-dark);
       font-weight: 700;
     }
 
-    .kw-box {
+    .pick-kw-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
 
-    .kw-box input {
+    .pick-kw-wrap input {
       width: 100%;
       min-height: 42px;
       border-radius: 12px;
       border: 1.5px solid #4a4452;
       background: #2a2531;
-      color: #ffffff;
+      color: #fff;
       padding: 0 38px 0 14px;
       font-size: 15px;
     }
 
-    .kw-box input::placeholder {
+    .pick-kw-wrap input::placeholder {
       color: rgba(255, 255, 255, 0.45);
     }
 
-    .kw-clear {
+    .pick-kw-wrap input:focus {
+      border-color: var(--sun);
+      outline: none;
+    }
+
+    .pick-kw-clear {
       position: absolute;
       right: 6px;
       width: 30px;
@@ -325,21 +333,21 @@
       border-radius: 50%;
       border: 0;
       background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
+      color: #fff;
       font-size: 16px;
       display: grid;
       place-items: center;
     }
 
-    .kw-clear[hidden] {
+    .pick-kw-clear[hidden] {
       display: none;
     }
 
-    .relax-note {
+    .pick-note {
       font-size: 12px;
       color: var(--sun);
-      margin: 0 0 2px;
-      opacity: 0.9;
+      margin: 0 0 6px;
+      opacity: 0.92;
     }
 
     .res {
@@ -357,30 +365,29 @@
       border: 0;
       border-radius: 12px;
       padding: 10px 12px;
-      color: #ffffff;
+      color: #fff;
       min-height: 54px;
       transition: background 0.15s;
     }
 
     .res button:hover {
-      background: #38323f;
+      background: #3a3442;
     }
 
     .mini {
       width: 38px;
       height: 38px;
-      border-radius: 8px;
+      border-radius: 9px;
       flex: none;
       display: grid;
       place-items: center;
       font-weight: 900;
-      color: #ffffff;
+      color: #fff;
       position: relative;
       overflow: hidden;
     }
 
-    .mini img,
-    .cov img {
+    .mini img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -391,28 +398,31 @@
     .res small {
       display: block;
       opacity: 0.72;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .res em {
       margin-left: auto;
       font-style: normal;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      font-family: "Outfit", sans-serif;
       font-weight: 800;
       font-size: 18px;
       color: var(--sun);
-      padding-left: 8px;
     }
 
-    .none {
-      opacity: 0.78;
+    .none-msg {
+      opacity: 0.75;
       font-size: 14px;
       margin: 4px 0 0;
     }
 
     /* ==================== 最近在玩 ==================== */
     .recent {
-      padding: 20px 0 8px;
+      padding: 22px 0 8px;
+    }
+
+    .recent[hidden] {
+      display: none;
     }
 
     .recent .wrap {
@@ -434,6 +444,7 @@
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       padding: 4px 2px 8px;
+      scrollbar-width: thin;
     }
 
     .rl button {
@@ -448,11 +459,12 @@
       padding: 5px 16px 5px 5px;
       text-align: left;
       min-height: 48px;
-      transition: border-color 0.15s;
+      transition: transform 0.15s, border-color 0.15s;
     }
 
     .rl button:hover {
-      border-color: var(--teal);
+      transform: translateY(-2px);
+      border-color: var(--sun);
     }
 
     .rl .mini {
@@ -471,17 +483,17 @@
       font-size: 12px;
     }
 
-    /* ==================== 篩選工具列與機制抽屜 ==================== */
+    /* ==================== 篩選工具列 ==================== */
     .tools {
       position: sticky;
       top: 60px;
-      z-index: 15;
+      z-index: 20;
       background: color-mix(in srgb, var(--bg) 92%, transparent);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
     }
 
-    .tools .wrap {
+    .tools-row {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
@@ -510,18 +522,20 @@
 
     .tabs button[aria-pressed="true"] {
       background: var(--sun);
-      color: #1d1a22;
+      color: var(--ink-dark);
     }
 
-    .tools input {
+    .tabs button[hidden] {
+      display: none;
+    }
+
+    .tools input[type="search"] {
       min-height: 42px;
       border-radius: 999px;
       border: 1.5px solid var(--line);
       background: var(--card);
-      color: var(--ink);
       padding: 0 16px;
-      flex: 1 1 190px;
-      font-size: 15px;
+      flex: 1 1 180px;
     }
 
     .tools select {
@@ -533,9 +547,9 @@
       font-size: 15px;
     }
 
-    .mech-btn {
+    .mech-toggle {
       min-height: 42px;
-      padding: 0 16px;
+      padding: 0 15px;
       border-radius: 999px;
       border: 1.5px solid var(--line);
       background: var(--card);
@@ -544,13 +558,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
-    .mech-btn.active {
+    .mech-toggle[data-active="true"] {
       background: var(--teal);
       border-color: var(--teal);
-      color: #ffffff;
+      color: #fff;
     }
 
     .seg {
@@ -558,56 +573,56 @@
       border: 1.5px solid var(--line);
       border-radius: 999px;
       overflow: hidden;
+      background: var(--card);
     }
 
     .seg button {
       min-height: 39px;
       padding: 0 14px;
       border: 0;
-      background: var(--card);
-      font-size: 15px;
+      background: transparent;
+      font-size: 14px;
+      font-weight: 600;
     }
 
     .seg button[aria-pressed="true"] {
       background: var(--ink);
       color: var(--bg);
-      font-weight: 700;
     }
 
-    .reset {
+    .reset-btn {
       border: 0;
       background: none;
       color: var(--red);
       min-height: 42px;
       font-weight: 700;
-      font-size: 15px;
-      padding: 0 6px;
+      padding: 0 8px;
     }
 
+    /* 可收合遊戲機制多行抽屜 */
     .mech-drawer {
       border-top: 1px dashed var(--line);
-      background: var(--card);
+      padding: 12px 0 14px;
     }
 
     .mech-drawer[hidden] {
       display: none;
     }
 
-    .mech-drawer .wrap {
+    .mech-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      padding-block: 14px;
     }
 
     .mech-chip {
-      min-height: 36px;
-      padding: 0 14px;
+      min-height: 34px;
+      padding: 0 13px;
       border-radius: 999px;
       border: 1px solid var(--line);
-      background: var(--bg);
-      color: var(--ink);
-      font-size: 14px;
+      background: var(--card);
+      font-size: 13px;
+      font-weight: 500;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
 
@@ -618,26 +633,31 @@
     .mech-chip[aria-pressed="true"] {
       background: var(--teal);
       border-color: var(--teal);
-      color: #ffffff;
+      color: #fff;
       font-weight: 700;
     }
 
-    /* ==================== 遊戲牆與經典殿堂 ==================== */
+    /* ==================== 遊戲牆 ==================== */
     main {
-      padding: 24px 0 64px;
+      padding: 28px 0 64px;
+      min-height: 45vh;
     }
 
     .yr {
       display: flex;
       align-items: baseline;
       gap: 14px;
-      margin: 32px 0 18px;
+      margin: 34px 0 18px;
       border-bottom: 2px solid var(--ink);
       padding-bottom: 10px;
     }
 
+    .yr:first-child {
+      margin-top: 8px;
+    }
+
     .yr h2 {
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
       font-size: 44px;
       font-weight: 800;
     }
@@ -647,23 +667,18 @@
       font-size: 15px;
     }
 
-    /* 經典桌遊專屬金色殿堂 */
+    /* 經典桌遊殿堂專區 */
     .classic-section {
       margin-top: 48px;
-      padding: 26px 24px 30px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, rgba(245, 197, 24, 0.14), rgba(217, 119, 6, 0.08));
-      border: 2px solid rgba(217, 119, 6, 0.35);
+      padding: 24px;
+      border-radius: 26px;
+      background: var(--gold-bg);
+      border: 1.5px solid var(--gold-line);
     }
 
     .classic-section .yr {
       margin-top: 0;
-      border-bottom-color: rgba(217, 119, 6, 0.45);
-    }
-
-    .classic-section .yr h2 {
-      color: var(--gold);
-      font-size: 36px;
+      border-bottom-color: var(--gold-line);
     }
 
     .grid {
@@ -673,7 +688,7 @@
     }
 
     .compact .grid {
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
       gap: 14px;
     }
 
@@ -682,17 +697,18 @@
       border: 1px solid var(--line);
       border-radius: 20px;
       overflow: hidden;
+      cursor: pointer;
       text-align: left;
       padding: 0;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 2px 6px rgba(29, 26, 34, 0.05), 0 8px 24px -12px rgba(29, 26, 34, 0.16);
+      box-shadow: 0 2px 6px rgba(29, 26, 34, 0.05), 0 10px 24px -14px rgba(29, 26, 34, 0.16);
       transition: transform 0.2s, box-shadow 0.2s;
     }
 
     .g:hover {
       transform: translateY(-4px);
-      box-shadow: 0 4px 10px rgba(29, 26, 34, 0.08), 0 22px 40px -16px rgba(29, 26, 34, 0.28);
+      box-shadow: 0 4px 10px rgba(29, 26, 34, 0.08), 0 20px 38px -16px rgba(29, 26, 34, 0.28);
     }
 
     .cov {
@@ -700,64 +716,58 @@
       position: relative;
       display: grid;
       place-items: center;
-      color: #ffffff;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      color: #fff;
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
       font-weight: 900;
       font-size: 68px;
       overflow: hidden;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
 
     .cov::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 36%, rgba(0, 0, 0, 0.25));
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.22), transparent 36%, rgba(0, 0, 0, 0.18));
       z-index: 1;
       pointer-events: none;
+    }
+
+    .cov img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .score {
       position: absolute;
       top: 12px;
       right: 12px;
-      width: 48px;
-      height: 48px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      background: #1d1a22;
+      background: var(--ink-dark);
       color: var(--sun);
       display: grid;
       place-items: center;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      font-family: "Outfit", sans-serif;
       font-weight: 800;
-      font-size: 17px;
+      font-size: 18px;
       z-index: 2;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
 
-    .fav {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: var(--sun);
-      color: #1d1a22;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      z-index: 2;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
-    }
-
     .photo-badge {
       position: absolute;
-      right: 10px;
       bottom: 10px;
+      right: 10px;
       background: rgba(29, 26, 34, 0.82);
-      color: #ffffff;
+      color: #fff;
       font-size: 12px;
       font-weight: 600;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       z-index: 2;
       backdrop-filter: blur(4px);
@@ -797,34 +807,21 @@
     .meta span {
       font-size: 12px;
       border: 1px solid var(--line);
+      color: var(--mute);
       border-radius: 999px;
       padding: 2px 9px;
-      color: var(--mute);
     }
 
     .meta .mech-tag {
-      border-color: rgba(18, 122, 134, 0.35);
+      border-color: color-mix(in srgb, var(--teal) 35%, transparent);
       color: var(--teal);
-      background: rgba(18, 122, 134, 0.08);
-      font-weight: 600;
+      background: color-mix(in srgb, var(--teal) 8%, transparent);
+      cursor: pointer;
     }
 
-    .compact .cov {
-      font-size: 46px;
-    }
-
-    .compact .gb {
-      padding: 10px 12px 12px;
-    }
-
-    .compact .gb h3 {
-      font-size: 16px;
-    }
-
-    .compact .score {
-      width: 40px;
-      height: 40px;
-      font-size: 15px;
+    .meta .mech-tag:hover {
+      background: var(--teal);
+      color: #fff;
     }
 
     /* 載入與錯誤狀態 */
@@ -838,16 +835,14 @@
       width: 42px;
       height: 42px;
       border: 4px solid var(--line);
-      border-top-color: var(--teal);
+      border-top-color: var(--sun);
       border-radius: 50%;
       margin: 0 auto 16px;
       animation: spin 0.8s linear infinite;
     }
 
     @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     .retry-btn {
@@ -856,18 +851,22 @@
       padding: 0 22px;
       border-radius: 999px;
       border: 0;
-      background: var(--teal);
-      color: #ffffff;
+      background: var(--ink);
+      color: var(--bg);
       font-weight: 700;
     }
 
-    /* ==================== 年度回顧 ==================== */
+    /* ==================== 跨年度回顧 ==================== */
     .best {
       background:
         radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1.2px, transparent 0) 0 0 / 18px 18px,
         var(--teal);
-      color: #ffffff;
-      padding: 56px 0;
+      color: #fff;
+      padding: 58px 0;
+    }
+
+    .best[hidden] {
+      display: none;
     }
 
     .best h2 {
@@ -876,8 +875,8 @@
       margin-bottom: 8px;
     }
 
-    .best > .wrap > p {
-      opacity: 0.88;
+    .best-sub {
+      opacity: 0.86;
       margin: 0 0 24px;
     }
 
@@ -892,25 +891,29 @@
       min-height: 42px;
       padding: 0 18px;
       border-radius: 999px;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
       background: none;
-      color: #ffffff;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      color: #fff;
+      font-family: "Outfit", sans-serif;
       font-weight: 700;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .ychips button[aria-pressed="true"] {
-      background: #ffffff;
+      background: #fff;
       color: var(--teal);
-      border-color: #ffffff;
+      border-color: #fff;
     }
 
     .ystats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
       margin-bottom: 26px;
+    }
+
+    .ystats.compact-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .ystats > div {
@@ -921,56 +924,15 @@
 
     .ystats b {
       display: block;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
       font-size: 34px;
       font-weight: 800;
       line-height: 1.1;
     }
 
     .ystats span {
-      opacity: 0.85;
+      opacity: 0.84;
       font-size: 14px;
-    }
-
-    .ypk {
-      grid-column: span 2;
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      background: var(--sun);
-      color: #1d1a22;
-      border: 0;
-      border-radius: 16px;
-      padding: 14px 16px;
-      text-align: left;
-    }
-
-    .ypk .mini {
-      width: 54px;
-      height: 54px;
-      border-radius: 12px;
-      font-size: 24px;
-    }
-
-    .ypk small {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      opacity: 0.78;
-    }
-
-    .ypk b {
-      font-size: 19px;
-      line-height: 1.25;
-    }
-
-    .ypk em {
-      margin-left: auto;
-      font-style: normal;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
-      font-weight: 800;
-      font-size: 26px;
-      padding-left: 8px;
     }
 
     .months {
@@ -979,7 +941,11 @@
       gap: 6px;
       height: 150px;
       align-items: end;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
+    }
+
+    .months[hidden] {
+      display: none;
     }
 
     .mo {
@@ -991,12 +957,12 @@
       background: none;
       border: 0;
       padding: 0;
-      color: #ffffff;
+      color: #fff;
     }
 
     .mo:disabled {
       cursor: default;
-      opacity: 0.5;
+      opacity: 0.45;
     }
 
     .mo i {
@@ -1012,29 +978,29 @@
     }
 
     .mo:not(:disabled):hover i {
-      background: #ffffff;
+      background: #fff;
     }
 
     .mo[aria-pressed="true"]:not(:disabled) i {
       background: var(--sun);
-      color: #1d1a22;
+      color: var(--ink-dark);
     }
 
     .mo span {
       font-size: 12px;
       opacity: 0.8;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .hint {
       font-size: 14px;
       opacity: 0.8;
-      margin: 0;
+      margin: -10px 0 8px;
     }
 
     .bt {
       font-size: 17px;
-      margin: 6px 0 12px;
+      margin: 0 0 12px;
     }
 
     .ml {
@@ -1049,7 +1015,7 @@
       align-items: center;
       background: rgba(255, 255, 255, 0.14);
       border: 0;
-      color: #ffffff;
+      color: #fff;
       border-radius: 999px;
       padding: 5px 16px 5px 5px;
       min-height: 48px;
@@ -1077,7 +1043,7 @@
 
     /* ==================== 頁尾 ==================== */
     footer {
-      background: #1d1a22;
+      background: var(--ink-dark);
       color: #cfc9d4;
       padding: 28px 0;
       font-size: 14px;
@@ -1091,54 +1057,47 @@
       flex-wrap: wrap;
     }
 
-    .visit-stats {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
-    }
-
-    .visit-stats strong {
+    footer strong {
       color: var(--sun);
+      font-weight: 700;
     }
 
-    /* ==================== 遊戲詳情視窗 ==================== */
-    dialog {
+    /* ==================== 遊戲詳情視窗 (<dialog id="dlg">) ==================== */
+    dialog#dlg {
       border: 0;
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 0;
       max-width: 660px;
       width: calc(100% - 32px);
+      max-height: 90dvh;
       background: var(--card);
       color: var(--ink);
       box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.55);
+      overflow-y: auto;
     }
 
-    dialog::backdrop {
+    dialog#dlg::backdrop {
       background: rgba(20, 16, 24, 0.68);
       backdrop-filter: blur(4px);
     }
 
-    dialog[open] {
+    dialog#dlg[open] {
       animation: pop 0.2s ease-out;
     }
 
     @keyframes pop {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
     }
 
     .dh {
-      padding: 32px 26px 26px;
-      min-height: 175px;
-      color: #ffffff;
+      padding: 34px 28px 26px;
+      min-height: 180px;
+      color: #fff;
       position: relative;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      overflow: hidden;
     }
 
     .dh.has-cover {
@@ -1151,7 +1110,20 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.42;
+      opacity: 0.44;
+      transition: transform 0.25s;
+    }
+
+    .dh.has-cover:hover .dc {
+      transform: scale(1.03);
+    }
+
+    .dh::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.65));
+      pointer-events: none;
     }
 
     .dh > *:not(.dc):not(.x) {
@@ -1162,90 +1134,112 @@
     .dh h3 {
       font-size: 32px;
       font-weight: 900;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      letter-spacing: -0.02em;
     }
 
     .dh p {
       margin: 6px 0 0;
-      opacity: 0.94;
-      font-size: 14px;
-      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+      opacity: 0.92;
+      font-size: 15px;
     }
 
     .x {
       position: absolute;
       top: 14px;
       right: 14px;
+      z-index: 3;
       width: 42px;
       height: 42px;
       border-radius: 50%;
       border: 0;
-      background: rgba(0, 0, 0, 0.35);
-      color: #ffffff;
+      background: rgba(0, 0, 0, 0.42);
+      color: #fff;
       font-size: 22px;
-      z-index: 3;
       display: grid;
       place-items: center;
     }
 
     .db {
-      padding: 22px 26px 26px;
+      padding: 22px 26px 28px;
     }
 
-    .nums {
+    /* 兩排數據排版 */
+    .stats-row-1 {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .stats-row-1 > div {
+      background: var(--highlight-bg);
+      border: 1.5px solid var(--highlight-line);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stats-row-1 b {
+      display: block;
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stats-row-1 span {
+      font-size: 12px;
+      color: var(--mute);
+      font-weight: 600;
+    }
+
+    .stats-row-2 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
 
-    .nums div {
+    .stats-row-2 > div {
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 10px 8px;
       text-align: center;
     }
 
-    .nums b {
+    .stats-row-2 b {
       display: block;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
-      font-size: 21px;
+      font-family: "Outfit", "Noto Sans TC", sans-serif;
+      font-size: 20px;
       font-weight: 800;
+      line-height: 1.15;
     }
 
-    .nums span {
+    .stats-row-2 span {
       font-size: 12px;
       color: var(--mute);
     }
 
     .db h4 {
-      margin: 18px 0 8px;
+      margin: 20px 0 8px;
       font-size: 13px;
       color: var(--mute);
       font-weight: 700;
-      letter-spacing: 0.03em;
     }
 
     .review-text {
       margin: 0;
       white-space: pre-line;
-      line-height: 1.75;
+      line-height: 1.7;
     }
 
-    .dlg-mechs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .dlg-mechs button {
-      border: 1px solid rgba(18, 122, 134, 0.4);
-      background: rgba(18, 122, 134, 0.1);
-      color: var(--teal);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 13px;
-      font-weight: 700;
+    .note-quote {
+      border-left: 3px solid var(--sun);
+      padding: 4px 0 4px 12px;
+      margin: 8px 0 0;
+      color: var(--mute);
+      font-size: 15px;
+      white-space: pre-line;
     }
 
     .dates {
@@ -1259,16 +1253,36 @@
       border: 1px solid var(--line);
       border-radius: 999px;
       padding: 3px 11px;
-      font-family: Outfit, "Noto Sans TC", sans-serif;
     }
 
-    .photo-grid {
+    .dlg-mechs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .dlg-mechs button {
+      border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent);
+      background: color-mix(in srgb, var(--teal) 10%, transparent);
+      color: var(--teal);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .dlg-mechs button:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
       gap: 10px;
     }
 
-    .photo-thumb {
+    .gallery button {
       padding: 0;
       border: 0;
       border-radius: 12px;
@@ -1277,7 +1291,7 @@
       background: var(--line);
     }
 
-    .photo-thumb img {
+    .gallery img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -1285,124 +1299,154 @@
       transition: transform 0.2s;
     }
 
-    .photo-thumb:hover img {
-      transform: scale(1.05);
+    .gallery button:hover img {
+      transform: scale(1.06);
     }
 
-    .links {
+    .dlg-links {
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
-    .links a,
-    .links button {
+    .dlg-links a,
+    .dlg-links button {
       min-height: 44px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
       padding: 0 18px;
       border-radius: 999px;
-      text-decoration: none;
       font-weight: 700;
       font-size: 15px;
-      border: 0;
+      text-decoration: none;
     }
 
     .btn-primary {
       background: var(--ink);
       color: var(--bg);
+      border: 0;
     }
 
     .btn-secondary {
-      background: var(--bg);
+      background: transparent;
       color: var(--ink);
-      border: 1.5px solid var(--line) !important;
+      border: 1.5px solid var(--line);
     }
 
-    /* ==================== 全螢幕照片燈箱 ==================== */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(12, 10, 16, 0.94);
+    /* ==================== 獨立頂層照片燈箱 (<dialog id="lightbox">) ==================== */
+    dialog#lightbox {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      width: 100vw;
+      height: 100dvh;
+      max-width: 100vw;
+      max-height: 100dvh;
+      background: transparent;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    dialog#lightbox::backdrop {
+      background: rgba(10, 8, 14, 0.92);
+      backdrop-filter: blur(6px);
+    }
+
+    .lb-stage {
+      width: 100%;
+      height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      color: #ffffff;
-    }
-
-    .lightbox[hidden] {
-      display: none;
-    }
-
-    .lb-img-wrap {
+      padding: 24px 64px;
       position: relative;
-      max-width: min(92vw, 1100px);
-      max-height: 78vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .lb-img-wrap img {
-      max-width: 100%;
-      max-height: 78vh;
-      border-radius: 14px;
+    .lb-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 12px;
       object-fit: contain;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
-    }
-
-    .lb-close {
-      position: fixed;
-      top: 18px;
-      right: 18px;
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-size: 26px;
-      display: grid;
-      place-items: center;
-    }
-
-    .lb-nav {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      border: 0;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      font-size: 24px;
-      display: grid;
-      place-items: center;
-    }
-
-    .lb-prev {
-      left: 16px;
-    }
-
-    .lb-next {
-      right: 16px;
-    }
-
-    .lb-nav[hidden] {
-      display: none;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      user-select: none;
     }
 
     .lb-caption {
       margin-top: 14px;
       font-size: 14px;
-      opacity: 0.9;
+      color: rgba(255, 255, 255, 0.9);
       text-align: center;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .lb-close,
+    .lb-prev,
+    .lb-next {
+      position: fixed;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s;
+    }
+
+    .lb-close:hover,
+    .lb-prev:hover,
+    .lb-next:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .lb-close {
+      top: 18px;
+      right: 18px;
+    }
+
+    .lb-prev {
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-next {
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lb-prev[hidden],
+    .lb-next[hidden] {
+      display: none;
+    }
+
+    /* 輕量提示 Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink-dark);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+    }
+
+    .toast[hidden] {
+      display: none;
     }
 
     /* ==================== 響應式調整 ==================== */
@@ -1410,7 +1454,7 @@
       .hero .wrap {
         grid-template-columns: minmax(0, 1fr);
       }
-      .art {
+      .hero-art {
         left: auto;
         right: -40px;
         bottom: auto;
@@ -1420,8 +1464,9 @@
       .tools {
         position: static;
       }
-      .ypk {
-        grid-column: 1 / -1;
+      .ystats,
+      .ystats.compact-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -1430,27 +1475,24 @@
         padding: 0 14px;
       }
       .nav .wrap {
-        gap: 8px;
+        gap: 10px;
         padding-block: 8px;
       }
       .logo {
+        width: 100%;
         font-size: 17px;
       }
-      .nav-links {
-        width: 100%;
-        gap: 16px;
-      }
       .hero {
-        padding: 32px 0 38px;
+        padding: 32px 0 40px;
       }
       .stats {
-        width: 100%;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
         padding: 12px 0;
       }
-      .stats div {
-        padding: 0 12px;
+      .stats > div {
+        padding: 0 14px;
         text-align: center;
       }
       .stats b {
@@ -1473,14 +1515,14 @@
         align-items: stretch;
         gap: 6px;
       }
-      .tools .wrap {
+      .tools-row {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 8px;
       }
       .tabs,
-      .tools input,
-      .mech-btn {
+      .tools input[type="search"],
+      .mech-toggle {
         grid-column: 1 / -1;
       }
       .tabs button {
@@ -1488,63 +1530,47 @@
       }
       .tools select {
         width: 100%;
-      }
-      .seg button {
-        flex: 1;
-      }
-      .reset {
-        justify-self: end;
+        font-size: 14px;
       }
       .grid,
       .compact .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 12px;
       }
       .g {
-        border-radius: 15px;
+        border-radius: 16px;
       }
       .cov {
         font-size: 46px;
       }
       .score {
-        width: 38px;
-        height: 38px;
-        font-size: 14px;
+        width: 40px;
+        height: 40px;
+        font-size: 15px;
         top: 8px;
         right: 8px;
       }
-      .fav {
-        top: 8px;
-        left: 8px;
-        font-size: 11px;
-        padding: 2px 8px;
-      }
       .gb {
-        padding: 10px 10px 12px;
+        padding: 10px 12px 12px;
       }
       .gb h3 {
-        font-size: 15px;
+        font-size: 16px;
       }
       .yr h2 {
         font-size: 32px;
       }
       .classic-section {
-        padding: 18px 14px 22px;
-      }
-      .classic-section .yr h2 {
-        font-size: 26px;
+        padding: 16px;
+        border-radius: 20px;
       }
       .months {
-        height: 110px;
+        height: 115px;
         gap: 3px;
       }
       .mo i {
         font-size: 11px;
       }
-      .nums {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      dialog {
+      dialog#dlg {
         width: 100%;
         max-width: none;
         max-height: 92dvh;
@@ -1552,7 +1578,7 @@
         border-radius: 22px 22px 0 0;
       }
       .dh {
-        padding: 24px 18px 18px;
+        padding: 24px 18px 20px;
       }
       .dh h3 {
         font-size: 26px;
@@ -1560,17 +1586,21 @@
       .db {
         padding: 18px;
       }
+      .lb-stage {
+        padding: 16px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- 導覽列 -->
+
+  <!-- 頂部導覽列 -->
   <header class="nav">
     <div class="wrap">
       <a class="logo" href="#top">
         <span class="die" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>年度桌遊精選</span>
-        <span class="author-pill">by skkywei</span>
+        <span class="author-badge">skkywei</span>
       </a>
       <nav class="nav-links" aria-label="主導覽">
         <a href="#pick">今晚玩什麼</a>
@@ -1580,9 +1610,9 @@
     </div>
   </header>
 
-  <!-- Hero 區塊 -->
+  <!-- 首頁 Hero 與今晚玩什麼 -->
   <section class="hero" id="top">
-    <svg class="art" viewBox="0 0 400 300" aria-hidden="true">
+    <svg class="hero-art" viewBox="0 0 400 300" aria-hidden="true">
       <g transform="rotate(-12 120 120)">
         <rect x="70" y="60" width="110" height="150" rx="12" fill="#fff" />
         <rect x="82" y="72" width="86" height="60" rx="6" fill="#127a86" />
@@ -1606,17 +1636,17 @@
       <path d="M150 272c0-14 8-22 16-24a13 13 0 1 1 18 0c8 2 16 10 16 24z" fill="#127a86" />
       <path d="M210 276c0-14 8-22 16-24a13 13 0 1 1 18 0c8 2 16 10 16 24z" fill="#fff" />
     </svg>
+
     <div class="wrap">
       <div>
         <h1>一個桌遊人的<br />私房推薦清單</h1>
-        <p>私房嚴選各年度最值得開團與收藏的桌上遊戲，附上個人評分、實拍照片與遊玩紀錄，陪你找到今晚最對味的那一盒。</p>
+        <p class="hero-sub">私房嚴選各年度最值得開團與收藏的桌上遊戲，記錄每一場開桌的樂趣與心得。</p>
         <div class="stats" id="stats">
           <div><b>--</b><span>款年度推薦</span></div>
           <div><b>--</b><span>款玩過</span></div>
         </div>
       </div>
 
-      <!-- 今晚玩什麼 -->
       <div class="picker" id="pick">
         <h2>今晚玩什麼？</h2>
         <div class="q">
@@ -1633,9 +1663,9 @@
         </div>
         <div class="q">
           <label for="pickKw">關鍵字查詢（選填）</label>
-          <div class="kw-box">
-            <input id="pickKw" type="text" placeholder="輸入遊戲名稱、類型、機制或心得關鍵字" autocomplete="off" />
-            <button type="button" class="kw-clear" id="pickKwClear" aria-label="清除關鍵字" hidden>×</button>
+          <div class="pick-kw-wrap">
+            <input id="pickKw" type="text" placeholder="輸入遊戲名稱、類型、機制或心得關鍵字..." autocomplete="off" />
+            <button type="button" class="pick-kw-clear" id="pickKwClear" aria-label="清除關鍵字" hidden>×</button>
           </div>
         </div>
         <div class="res" id="res"></div>
@@ -1654,56 +1684,56 @@
   <!-- 篩選工具列 -->
   <div class="tools" id="wall">
     <div class="wrap">
-      <div class="tabs" role="tablist">
-        <button type="button" id="mPick" aria-pressed="true">年度推薦</button>
-        <button type="button" id="mPlay" aria-pressed="false">玩過的</button>
+      <div class="tools-row">
+        <div class="tabs">
+          <button type="button" id="mPick" aria-pressed="true">年度推薦</button>
+          <button type="button" id="mPlay" aria-pressed="false" hidden>玩過的</button>
+        </div>
+        <input id="s" type="search" placeholder="搜尋遊戲名稱、心得或機制" />
+        <select id="fp" aria-label="篩選人數">
+          <option value="">所有人數</option>
+          <option value="2">2 人</option>
+          <option value="3">3–4 人</option>
+          <option value="5">5 人以上</option>
+        </select>
+        <select id="fw" aria-label="篩選重度">
+          <option value="">所有重度</option>
+          <option value="l">輕度 &lt; 2.0</option>
+          <option value="m">中度 2.0–3.0</option>
+          <option value="h">重度 &gt; 3.0</option>
+        </select>
+        <select id="fy" aria-label="篩選類型">
+          <option value="">所有類型</option>
+        </select>
+        <select id="so" aria-label="排序方式">
+          <option value="my">我的評分</option>
+          <option value="bgg">BGG 評分</option>
+          <option value="last">最近遊玩</option>
+          <option value="wa">重度：輕→重</option>
+          <option value="wd">重度：重→輕</option>
+        </select>
+        <button type="button" class="mech-toggle" id="mechToggle" aria-expanded="false" data-active="false">
+          <span id="mechToggleLabel">🧩 遊戲機制 ▾</span>
+        </button>
+        <div class="seg">
+          <button type="button" id="vy" aria-pressed="true">依年份</button>
+          <button type="button" id="vg" aria-pressed="false">全部</button>
+        </div>
+        <button type="button" class="reset-btn" id="rs">重設</button>
       </div>
-      <input id="s" type="search" placeholder="搜尋遊戲名稱、類型或機制" />
-      <select id="fp" aria-label="人數篩選">
-        <option value="">所有人數</option>
-        <option value="2">2 人</option>
-        <option value="3">3–4 人</option>
-        <option value="5">5 人以上</option>
-      </select>
-      <select id="fw" aria-label="重度篩選">
-        <option value="">所有重度</option>
-        <option value="l">輕度 &lt; 2.0</option>
-        <option value="m">中度 2.0–3.0</option>
-        <option value="h">重度 &gt; 3.0</option>
-      </select>
-      <select id="fy" aria-label="類型篩選">
-        <option value="">所有類型</option>
-      </select>
-      <button type="button" class="mech-btn" id="mechToggle" aria-expanded="false">
-        <span>🧩</span>
-        <span id="mechBtnLabel">遊戲機制</span>
-        <span id="mechArrow">▾</span>
-      </button>
-      <select id="so" aria-label="排序方式">
-        <option value="my">我的評分</option>
-        <option value="bgg">BGG 評分</option>
-        <option value="last">最近遊玩</option>
-        <option value="wa">重度：輕→重</option>
-        <option value="wd">重度：重→輕</option>
-      </select>
-      <div class="seg">
-        <button type="button" id="vy" aria-pressed="true">依年份</button>
-        <button type="button" id="vg" aria-pressed="false">全部</button>
-      </div>
-      <button type="button" class="reset" id="rs">重設</button>
-    </div>
 
-    <!-- 可收合的遊戲機制多行抽屜 -->
-    <div class="mech-drawer" id="mechDrawer" hidden>
-      <div class="wrap" id="mechList"></div>
+      <!-- 可收合遊戲機制多行抽屜 -->
+      <div class="mech-drawer" id="mechDrawer" hidden>
+        <div class="mech-list" id="mechList"></div>
+      </div>
     </div>
   </div>
 
-  <!-- 遊戲牆主體 -->
+  <!-- 遊戲牆主內容 -->
   <main class="wrap">
     <div id="list">
       <div class="state-box">
-        <div class="spinner" aria-hidden="true"></div>
+        <div class="spinner"></div>
         <p>正在載入桌遊清單...</p>
       </div>
     </div>
@@ -1713,10 +1743,10 @@
   <section class="best" id="years" hidden>
     <div class="wrap">
       <h2>年度回顧</h2>
-      <p>回顧每一年的開桌足跡與年度私房精選。</p>
+      <p class="best-sub">記錄每一年的開桌足跡與推薦精選。</p>
       <div class="ychips" id="ychips"></div>
       <div class="ystats" id="ystats"></div>
-      <div class="months" id="months"></div>
+      <div class="months" id="months" hidden></div>
       <div id="mlist"></div>
     </div>
   </section>
@@ -1724,57 +1754,53 @@
   <!-- 頁尾 -->
   <footer>
     <div class="wrap">
-      <span>年度桌遊精選 · Curated by skkywei</span>
-      <div class="visit-stats">
-        <span>今日瀏覽 <strong id="todayVisits">--</strong></span>
-        <span>總瀏覽人數 <strong id="totalVisits">--</strong></span>
-      </div>
+      <span>年度桌遊精選 · by <strong>skkywei</strong></span>
+      <span id="visitStats">今日瀏覽：-- · 總瀏覽人數：--</span>
     </div>
   </footer>
 
   <!-- 遊戲詳情視窗 -->
   <dialog id="dlg"></dialog>
 
-  <!-- 全螢幕照片燈箱 -->
-  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="照片檢視">
-    <button type="button" class="lb-close" id="lbClose" aria-label="關閉燈箱">×</button>
-    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="上一張">‹</button>
-    <div class="lb-img-wrap">
-      <img id="lbImg" src="" alt="" />
+  <!-- 獨立頂層照片燈箱（使用原生 dialog.showModal() 確保永遠位於詳情視窗之上） -->
+  <dialog id="lightbox" aria-label="照片檢視器">
+    <div class="lb-stage" id="lbStage">
+      <button type="button" class="lb-close" id="lbClose" aria-label="關閉燈箱">×</button>
+      <button type="button" class="lb-prev" id="lbPrev" aria-label="上一張">‹</button>
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <button type="button" class="lb-next" id="lbNext" aria-label="下一張">›</button>
+      <div class="lb-caption" id="lbCaption"></div>
     </div>
-    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="下一張">›</button>
-    <div class="lb-caption" id="lbCaption"></div>
-  </div>
+  </dialog>
+
+  <!-- 輕量提示 -->
+  <div class="toast" id="toast" hidden></div>
 
   <script>
     (() => {
       const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwS91lRWsMJLQdAGr1yNJvU02Yc3-9dPeu2cCNoRxMHfsMELRvCN7S5vxv05u5estfQOA/exec";
 
-      const PALETTE = [
-        "#2f8f6a", "#c0562b", "#3b4fa8", "#d8342c", "#3a9d4b",
-        "#7a4bb0", "#1f86c7", "#4f9a8a", "#b8862b", "#25624f", "#a8326e"
-      ];
-
-      // 應用程式狀態
-      let G = [];              // 全部遊戲（年度 + 經典 + 非年度已遊玩）
-      let SS = [];             // 遊玩場次 { g, d, yl }
-      let PL = {};             // 依遊戲 ID 彙整的遊玩紀錄
-      let playedTotalCount = 0;
+      /* ==================== 應用程式狀態 ==================== */
+      let G = [];
+      let SS = [];
+      let PL = {};
+      let apiPlayedCount = null;
       let pickYrs = [];
+      let playYrs = [];
       let reviewYrs = [];
-      let favs = new Set();
-      let mode = "pick";       // "pick" | "play"
+
+      let mode = "pick";
       let byYear = true;
       let selectedMech = "";
-      let ry = "";             // 年度回顧目前選擇年份
-      let rm = 0;              // 年度回顧目前選擇月份（1-12，0 為未選）
+      let ry = "";
+      let rm = 0;
 
       // 燈箱狀態
-      let lbImages = [];
-      let lbIndex = 0;
+      let lbItems = [];
+      let lbIdx = 0;
       let touchStartX = 0;
 
-      // 工具函式
+      /* ==================== 基礎工具函式 ==================== */
       const $ = (sel) => document.querySelector(sel);
       const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -1783,37 +1809,63 @@
       const f1 = (v) => (v == null || Number.isNaN(+v) ? "—" : (+v).toFixed(1));
       const ini = (g) => esc((g.n || g.en || "?")[0]);
       const ysort = (a, b) => (parseInt(b, 10) || 0) - (parseInt(a, 10) || 0);
-      const inP = (g, n) => !g.p || (g.p[0] <= n && g.p[1] >= n);
-      const pl = (g) => PL[g.id]?.n || 0;
 
       function hashColor(str) {
+        const palette = [
+          "#2f8f6a", "#c0562b", "#3b4fa8", "#d8342c", "#3a9d4b",
+          "#7a4bb0", "#1f86c7", "#4f9a8a", "#b8862b", "#25624f",
+          "#a8326e", "#127a86"
+        ];
         let h = 0;
         const s = String(str || "bg");
         for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-        return PALETTE[h % PALETTE.length];
+        return palette[h % palette.length];
       }
 
-      function pp(g) {
-        if (!g.p) return "";
-        if (g.p[1] >= 99) return `${g.p[0]} 人以上`;
-        if (g.p[0] === g.p[1]) return `${g.p[0]} 人`;
-        return `${g.p[0]}–${g.p[1]} 人`;
-      }
-
+      /* ==================== 精準人數範圍解析 ==================== */
       function parsePlayers(raw) {
-        if (!raw) return null;
-        if (Array.isArray(raw) && raw.length >= 2) return [Number(raw[0]), Number(raw[1])];
-        const s = String(raw).replace(/[~～—－]/g, "-");
-        const range = s.match(/(\d+)\s*-\s*(\d+)/);
-        if (range) return [Number(range[1]), Number(range[2])];
-        const plus = s.match(/(\d+)\s*(\+|以上)/);
-        if (plus) return [Number(plus[1]), 99];
-        const single = s.match(/(\d+)/);
-        if (single) return [Number(single[1]), Number(single[1])];
-        return null;
+        if (Array.isArray(raw) && raw.length >= 2) {
+          const a = Number(raw[0]);
+          const b = Number(raw[1]);
+          if (Number.isFinite(a) && Number.isFinite(b)) return [Math.min(a, b), Math.max(a, b)];
+        }
+        const str = String(raw ?? "").trim();
+        if (!str) return null;
+        const matches = str.match(/\d+/g);
+        if (!matches || !matches.length) return null;
+        const nums = matches.map(Number).filter(Number.isFinite);
+        if (!nums.length) return null;
+        if (/[+＋]|以上/.test(str)) return [nums[0], 99];
+        if (nums.length >= 2) return [Math.min(...nums), Math.max(...nums)];
+        return [nums[0], nums[0]];
       }
 
-      /* ==================== 週次日期解析與隱私格式化 ==================== */
+      function formatPlayers(p, raw) {
+        if (p) {
+          if (p[1] >= 99) return `${p[0]} 人以上`;
+          if (p[0] === p[1]) return `${p[0]} 人`;
+          return `${p[0]}–${p[1]} 人`;
+        }
+        return raw ? String(raw).trim() : "—";
+      }
+
+      function inP(g, n) {
+        return !g.p || (g.p[0] <= n && g.p[1] >= n);
+      }
+
+      function formatLearnDifficulty(val) {
+        if (val == null || val === "") return "—";
+        if (typeof val === "number" && Number.isFinite(val)) return val.toFixed(1);
+        const s = String(val).trim();
+        return s || "—";
+      }
+
+      function covHtml(g) {
+        if (!g.cover) return ini(g);
+        return `<img src="${esc(g.cover)}" alt="" loading="lazy" onerror="this.remove()" />`;
+      }
+
+      /* ==================== 週次隱私日期解析 ==================== */
       function parseWeekParts(d) {
         const s = String(d || "").trim();
         if (!s) return null;
@@ -1834,13 +1886,10 @@
       function dateSortKey(d) {
         const p = parseWeekParts(d);
         if (!p) return "";
-        const mm = p.m ? String(p.m).padStart(2, "0") : "00";
-        const ww = p.w ? String(p.w) : "0";
-        return `${p.y}-${mm}-${ww}`;
+        return `${p.y}-${String(p.m || 0).padStart(2, "0")}-${String(p.w || 0).padStart(2, "0")}`;
       }
 
-      /** 最近在玩：M 月 第 W 週 */
-      function fmtWeekShort(d) {
+      function fmtWeekRecent(d) {
         const p = parseWeekParts(d);
         if (!p) return "";
         if (p.m && p.w) return `${p.m} 月 第 ${p.w} 週`;
@@ -1848,8 +1897,7 @@
         return `${p.y} 年`;
       }
 
-      /** 年度回顧月份明細：第 W 週 */
-      function fmtWeekOnly(d) {
+      function fmtWeekMonthOnly(d) {
         const p = parseWeekParts(d);
         if (!p) return "";
         if (p.w) return `第 ${p.w} 週`;
@@ -1857,7 +1905,6 @@
         return `${p.y} 年`;
       }
 
-      /** 詳情視窗：YYYY/MM 第 W 週 */
       function fmtWeekFull(d) {
         const p = parseWeekParts(d);
         if (!p) return "";
@@ -1866,56 +1913,63 @@
         return `${p.y}`;
       }
 
-      function covHtml(g) {
-        return g.cover
-          ? `<img src="${esc(g.cover)}" alt="${esc(g.n)}" loading="lazy" onerror="this.remove()" />`
-          : ini(g);
-      }
-
-      /** 安全更新網址 Hash（支援 GitHub Pages，避免沙盒 blob: 報 SecurityError） */
+      /* ==================== 安全 Hash 路由 ==================== */
       function safeReplaceHash(hashStr) {
         try {
-          if (location.protocol === "http:" || location.protocol === "https:") {
-            const target = hashStr ? `#${hashStr}` : location.pathname + location.search;
-            history.replaceState(null, "", target);
-          }
-        } catch (err) {
-          // 沙盒預覽環境略過
-        }
+          if (location.protocol !== "http:" && location.protocol !== "https:") return;
+          const target = hashStr ? `#${hashStr}` : location.pathname + location.search;
+          history.replaceState(null, "", target);
+        } catch (e) {}
       }
 
-      /* ==================== 正規化 GAS v3.0 資料 ==================== */
-      function normalizeGame(raw, isAnnualList) {
-        const isClassic = Boolean(raw.isClassic || (raw.awardLabel && String(raw.awardLabel).includes("經典")));
-        const myScore = raw.personalRating != null ? Number(raw.personalRating)
-          : (raw.rating != null && raw.rating !== 0 ? Number(raw.rating) : null);
-        const bggScore = raw.bggRating != null ? Number(raw.bggRating) : null;
-        const weightVal = raw.weight != null ? Number(raw.weight) : null;
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("#toast");
+        el.textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 2200);
+      }
 
-        let yr = null;
-        if (isAnnualList) {
-          yr = isClassic ? 0 : (raw.year ? Number(raw.year) : null);
+      /* ==================== 正規化 API 資料 ==================== */
+      function normalizeGame(raw, isPlayedOnly) {
+        const isClassic = Boolean(raw.isClassic) || String(raw.awardLabel || "").includes("經典") || raw.year === 0;
+        let yVal = null;
+        if (!isPlayedOnly) {
+          yVal = isClassic ? 0 : (raw.year != null ? Number(raw.year) : null);
         }
+        const personal = raw.personalRating != null ? Number(raw.personalRating) : (raw.rating != null ? Number(raw.rating) : null);
+        const bgg = raw.bggRating != null ? Number(raw.bggRating) : null;
+        const weight = raw.weight != null ? Number(raw.weight) : null;
+        const timeVal = raw.playTime != null ? Number(raw.playTime) : (raw.time != null ? Number(raw.time) : null);
+        const reviewStr = String(raw.review || raw.s || "").trim();
+        const extraNotes = Array.isArray(raw.notes)
+          ? raw.notes.map((n) => String(n || "").trim()).filter((n) => n && n !== reviewStr)
+          : [];
 
         return {
-          id: String(raw.id || raw.title || Math.random().toString(36).slice(2)),
-          n: raw.title || "未命名桌遊",
-          en: raw.enTitle || "",
-          y: yr, // 0 代表經典桌遊，數字代表年度，null 代表非年度已遊玩
-          isClassic: isClassic,
-          awardLabel: raw.awardLabel || "",
-          my: Number.isFinite(myScore) ? myScore : null,
-          bgg: Number.isFinite(bggScore) ? bggScore : null,
-          w: Number.isFinite(weightVal) ? weightVal : null,
-          p: parsePlayers(raw.players),
-          t: raw.playTime ? Number(raw.playTime) : null,
+          id: String(raw.id || Math.random().toString(36).slice(2)),
+          n: String(raw.title || raw.n || "未命名桌遊").trim(),
+          en: String(raw.enTitle || raw.en || "").trim(),
+          y: yVal,
+          isClassic: isClassic && !isPlayedOnly,
+          my: Number.isFinite(personal) && personal > 0 ? personal : null,
+          bgg: Number.isFinite(bgg) && bgg > 0 ? bgg : null,
+          w: Number.isFinite(weight) && weight > 0 ? weight : null,
+          learnDifficulty: raw.learnDifficulty ?? raw.learn ?? "",
+          p: parsePlayers(raw.players ?? raw.p),
+          playersRaw: typeof raw.players === "string" ? raw.players.trim() : "",
+          t: Number.isFinite(timeVal) && timeVal > 0 ? timeVal : null,
           ty: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
           m: Array.isArray(raw.mechanics) ? raw.mechanics.filter(Boolean) : [],
-          s: raw.review || "",
-          cover: raw.image || raw.coverImage || "",
+          s: reviewStr,
+          notes: Array.from(new Set(extraNotes)),
+          cover: String(raw.image || raw.cover || "").trim(),
           photos: Array.isArray(raw.playPhotos) ? raw.playPhotos.filter(Boolean) : [],
-          playDate: raw.playDate || "",
-          c: hashColor(raw.title || raw.enTitle || raw.id)
+          bggUrl: String(raw.bggUrl || "").trim(),
+          playDate: String(raw.playDate || "").trim(),
+          owned: Boolean(raw.owned),
+          c: hashColor(raw.enTitle || raw.title || raw.id)
         };
       }
 
@@ -1923,41 +1977,32 @@
       async function loadData() {
         $("#list").innerHTML = `
           <div class="state-box">
-            <div class="spinner" aria-hidden="true"></div>
+            <div class="spinner"></div>
             <p>正在載入桌遊清單...</p>
           </div>
         `;
-
         try {
-          const res = await fetch(GAS_API_URL, { cache: "no-store" });
+          const res = await fetch(GAS_API_URL, { cache: "no-cache" });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          if (!data || data.ok === false) {
-            throw new Error(data?.error || "資料格式異常");
-          }
+          if (data.ok === false) throw new Error(data.error || "資料讀取失敗");
 
-          const annualRaw = Array.isArray(data.games) ? data.games : [];
-          const playedRaw = Array.isArray(data.playedGames) ? data.playedGames : [];
+          const annualList = (Array.isArray(data.games) ? data.games : []).map((g) => normalizeGame(g, false));
+          const playedOnlyList = (Array.isArray(data.playedGames) ? data.playedGames : []).map((g) => normalizeGame(g, true));
 
-          const map = new Map();
-          annualRaw.forEach((item) => {
-            const g = normalizeGame(item, true);
-            map.set(g.id, g);
+          const byId = new Map();
+          annualList.forEach((g) => byId.set(g.id, g));
+          playedOnlyList.forEach((g) => {
+            if (!byId.has(g.id)) byId.set(g.id, g);
           });
-          playedRaw.forEach((item) => {
-            const g = normalizeGame(item, false);
-            if (!map.has(g.id)) map.set(g.id, g);
-          });
+          G = Array.from(byId.values());
 
-          G = Array.from(map.values());
-
-          // 處理 sessions（相容 v3.0 與舊版回退）
-          if (Array.isArray(data.sessions) && data.sessions.length > 0) {
+          if (Array.isArray(data.sessions) && data.sessions.length) {
             SS = data.sessions.map((s) => ({
-              g: String(s.g),
-              d: s.d || "",
+              g: String(s.g || ""),
+              d: String(s.d || ""),
               yl: String(s.yl || (s.d ? s.d.slice(0, 4) : ""))
-            }));
+            })).filter((s) => s.g);
           } else {
             SS = G.filter((g) => g.playDate).map((g) => ({
               g: g.id,
@@ -1967,15 +2012,12 @@
           }
 
           SS.sort((a, b) => dateSortKey(b.d || b.yl).localeCompare(dateSortKey(a.d || a.yl)));
+          apiPlayedCount = typeof data.playedCount === "number" ? data.playedCount : null;
 
-          playedTotalCount = Number(data.playedCount ?? data.stats?.playedCount ?? 0);
-
-          // 更新頁尾瀏覽人數
           if (data.stats) {
-            const todayV = data.stats.today ?? data.stats.todayVisits;
-            const totalV = data.stats.total ?? data.stats.totalVisits;
-            if (todayV != null) $("#todayVisits").textContent = Number(todayV).toLocaleString("zh-TW");
-            if (totalV != null) $("#totalVisits").textContent = Number(totalV).toLocaleString("zh-TW");
+            const today = data.stats.today ?? data.stats.todayVisits ?? "--";
+            const total = data.stats.total ?? data.stats.totalVisits ?? "--";
+            $("#visitStats").textContent = `今日瀏覽：${today} · 總瀏覽人數：${total}`;
           }
 
           initApp();
@@ -1983,11 +2025,11 @@
           $("#list").innerHTML = `
             <div class="state-box">
               <h3>暫時無法載入桌遊資料</h3>
-              <p>${esc(err.message || "網路連線異常，請稍後再試。")}</p>
+              <p>請稍後再試，或點擊下方按鈕重新連線。</p>
               <button type="button" class="retry-btn" id="retryBtn">重新載入</button>
             </div>
           `;
-          $("#retryBtn")?.addEventListener("click", loadData);
+          $("#retryBtn").addEventListener("click", loadData);
         }
       }
 
@@ -1996,53 +2038,47 @@
         PL = {};
         for (const s of SS) {
           const o = PL[s.g] || (PL[s.g] = { n: 0, last: "", first: "9999", yc: {}, ds: [] });
-          o.n++;
+          o.n += 1;
           if (s.d && dateSortKey(s.d) > dateSortKey(o.last)) o.last = s.d;
           if (s.yl && s.yl < o.first) o.first = s.yl;
           if (s.yl) o.yc[s.yl] = (o.yc[s.yl] || 0) + 1;
-          o.ds.push(s.d || s.yl);
+          if (s.d || s.yl) o.ds.push(s.d || s.yl);
         }
 
-        // 年度推薦年份（排除經典 0）
-        pickYrs = [...new Set(G.filter((g) => g.y != null && g.y > 0).map((g) => g.y))].sort((a, b) => b - a);
+        const annualGames = G.filter((g) => g.y != null);
+        const regularYears = [...new Set(annualGames.filter((g) => g.y > 0).map((g) => g.y))].sort((a, b) => b - a);
+        const hasClassic = annualGames.some((g) => g.y === 0);
+        pickYrs = hasClassic ? [...regularYears, 0] : regularYears;
 
-        // 年度回顧合併所有遊玩年份與年度推薦年份
-        const sessionYrs = SS.map((s) => s.yl).filter((y) => /^\d{4}$/.test(y));
-        const recYrs = pickYrs.map(String);
-        reviewYrs = [...new Set([...sessionYrs, ...recYrs])].sort(ysort);
+        playYrs = [...new Set(SS.map((s) => s.yl).filter(Boolean))].sort(ysort);
+        reviewYrs = [...new Set([...playYrs, ...regularYears.map(String)])].sort(ysort);
 
-        // 每個年度最高評分為「年度最愛」
-        favs = new Set(
-          pickYrs.map((y) => {
-            const top = G.filter((g) => g.y === y && g.my != null).sort((a, b) => b.my - a.my)[0];
-            return top ? top.id : null;
-          }).filter(Boolean)
-        );
-
-        // 首頁統計列（僅顯示 2 項）
-        const annualCount = G.filter((g) => g.y != null).length;
-        const playedDisplay = playedTotalCount > 0 ? playedTotalCount : G.filter((g) => pl(g) > 0).length;
+        // 首頁 2 項統計
+        const pickCount = annualGames.length;
+        const playedCount = apiPlayedCount != null ? apiPlayedCount : G.filter((g) => PL[g.id]).length;
         $("#stats").innerHTML = `
-          <div><b>${annualCount}</b><span>款年度推薦</span></div>
-          <div><b>${playedDisplay}</b><span>款玩過</span></div>
+          <div><b>${pickCount}</b><span>款年度推薦</span></div>
+          <div><b>${playedCount}</b><span>款玩過</span></div>
         `;
 
-        // 填入類型下拉選單
-        const allTypes = [...new Set(G.flatMap((g) => g.ty || []))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
-        $("#fy").innerHTML = '<option value="">所有類型</option>' + allTypes.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+        // 類型下拉選單
+        const allTags = [...new Set(G.flatMap((g) => g.ty || []))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+        $("#fy").innerHTML = '<option value="">所有類型</option>' + allTags.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
 
-        // 填入可收合的遊戲機制多行抽屜
+        // 遊戲機制抽屜
         const allMechs = [...new Set(G.flatMap((g) => g.m || []))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
-        $("#mechList").innerHTML =
-          `<button type="button" class="mech-chip" data-mech="" aria-pressed="true">全部機制</button>` +
-          allMechs.map((m) => `<button type="button" class="mech-chip" data-mech="${esc(m)}" aria-pressed="false">${esc(m)}</button>`).join("");
+        if (allMechs.length) {
+          $("#mechToggle").hidden = false;
+          renderMechDrawer(allMechs);
+        } else {
+          $("#mechToggle").hidden = true;
+        }
 
-        // 若沒有遊玩紀錄，隱藏「玩過的」分頁
-        const hasPlayed = G.some((g) => pl(g) > 0);
-        $("#mPlay").hidden = !hasPlayed;
-        if (!hasPlayed) mode = "pick";
+        const hasPlayedTab = SS.length > 0 || G.some((g) => g.y == null);
+        $("#mPlay").hidden = !hasPlayedTab;
+        if (!hasPlayedTab) mode = "pick";
 
-        // 最近在玩（最多 6 筆有日期的場次）
+        // 最近在玩
         const recentSessions = SS.filter((s) => s.d).slice(0, 6);
         $("#recentSec").hidden = !recentSessions.length;
         $("#recent").innerHTML = recentSessions.map((s) => {
@@ -2051,7 +2087,7 @@
           return `
             <button type="button" data-id="${esc(g.id)}">
               <span class="mini" style="background:${g.c}">${covHtml(g)}</span>
-              <span><b>${esc(g.n)}</b><small>${esc(fmtWeekShort(s.d))}</small></span>
+              <span><b>${esc(g.n)}</b><small>${esc(fmtWeekRecent(s.d))}</small></span>
             </button>
           `;
         }).join("");
@@ -2059,7 +2095,6 @@
         ry = reviewYrs[0] || "";
         rm = 0;
 
-        syncMechUI();
         setMode(mode);
         suggest();
         renderReview();
@@ -2097,64 +2132,90 @@
       pickKwClear.addEventListener("click", () => {
         pickKwInput.value = "";
         pickKwClear.hidden = true;
-        suggest();
         pickKwInput.focus();
+        suggest();
       });
 
-      function wOk(g, w) {
-        if (g.w == null) return w !== "h";
-        if (w === "l") return g.w < 2.2;
-        if (w === "m") return g.w >= 1.8 && g.w <= 3.0;
-        return g.w > 2.8;
-      }
+      const wOk = (g, w) => (g.w == null ? w !== "h" : w === "l" ? g.w < 2.2 : w === "m" ? g.w >= 1.8 && g.w <= 3 : g.w > 2.8);
 
-      function matchKeyword(g, kw) {
+      function matchesKw(g, kw) {
         if (!kw) return true;
-        const hay = [g.n, g.en, ...(g.ty || []), ...(g.m || []), g.s].join(" ").toLowerCase();
+        const hay = `${g.n} ${g.en} ${(g.ty || []).join(" ")} ${(g.m || []).join(" ")} ${g.s} ${(g.notes || []).join(" ")}`.toLowerCase();
         return hay.includes(kw);
       }
 
       function suggest() {
-        if (!G.length) return;
         const n = pick.p === "4" ? 3 : pick.p === "6" ? 5 : 2;
         const kw = pickKwInput.value.trim().toLowerCase();
+        const sortPick = (a, b) => (b.my ?? 0) - (a.my ?? 0) || (PL[b.id]?.n || 0) - (PL[a.id]?.n || 0);
+
+        let r = G.filter((g) => inP(g, n) && (g.t == null || g.t <= +pick.t) && wOk(g, pick.w) && matchesKw(g, kw))
+          .sort(sortPick)
+          .slice(0, 3);
 
         let relaxed = false;
-        let matches = G.filter((g) =>
-          inP(g, n) &&
-          (g.t == null || g.t <= +pick.t) &&
-          wOk(g, pick.w) &&
-          matchKeyword(g, kw)
-        );
-
-        if (!matches.length && kw) {
-          relaxed = true;
-          matches = G.filter((g) => matchKeyword(g, kw));
+        if (!r.length && kw) {
+          r = G.filter((g) => matchesKw(g, kw)).sort(sortPick).slice(0, 3);
+          relaxed = r.length > 0;
         }
 
-        matches.sort((a, b) => (b.my ?? 0) - (a.my ?? 0) || (b.bgg ?? 0) - (a.bgg ?? 0));
-        const top3 = matches.slice(0, 3);
-
-        if (!top3.length) {
-          $("#res").innerHTML = `<p class="none">這個組合目前沒有推薦，換個條件試試看。</p>`;
+        if (!r.length) {
+          $("#res").innerHTML = `<p class="none-msg">這個組合目前沒有推薦，換個條件試試看。</p>`;
           return;
         }
 
-        $("#res").innerHTML =
-          (relaxed ? `<p class="relax-note">依關鍵字推薦（已放寬條件）</p>` : "") +
-          top3.map((g) => {
-            const sub = [pp(g), g.t ? `${g.t} 分鐘` : "", g.w != null ? wl(g.w) : ""].filter(Boolean).join(" · ");
-            return `
-              <button type="button" data-id="${esc(g.id)}">
-                <span class="mini" style="background:${g.c}">${covHtml(g)}</span>
-                <span>${esc(g.n)}<small>${esc(sub || (g.ty || []).join("、"))}</small></span>
-                <em>${f1(g.my ?? g.bgg)}</em>
-              </button>
-            `;
-          }).join("");
+        const noteHtml = relaxed ? `<p class="pick-note">依關鍵字推薦（已放寬條件）</p>` : "";
+        $("#res").innerHTML = noteHtml + r.map((g) => {
+          const pLabel = formatPlayers(g.p, g.playersRaw);
+          return `
+            <button type="button" data-id="${esc(g.id)}">
+              <span class="mini" style="background:${g.c}">${covHtml(g)}</span>
+              <span>
+                ${esc(g.n)}
+                <small>${[pLabel !== "—" ? pLabel : "", g.t ? `${g.t} 分鐘` : "", g.w != null ? wl(g.w) : ""].filter(Boolean).join(" · ")}</small>
+              </span>
+              <em>${f1(g.my)}</em>
+            </button>
+          `;
+        }).join("");
       }
 
-      /* ==================== 遊戲牆與篩選 ==================== */
+      /* ==================== 遊戲機制抽屜 ==================== */
+      function renderMechDrawer(mechs) {
+        const list = $("#mechList");
+        list.innerHTML = `<button type="button" class="mech-chip" data-mech="" aria-pressed="${selectedMech === ""}">全部機制</button>` +
+          mechs.map((m) =>
+            `<button type="button" class="mech-chip" data-mech="${esc(m)}" aria-pressed="${selectedMech === m}">${esc(m)}</button>`
+          ).join("");
+      }
+
+      function syncMechUI() {
+        const toggle = $("#mechToggle");
+        const label = $("#mechToggleLabel");
+        const isOpen = !$("#mechDrawer").hidden;
+        toggle.setAttribute("data-active", String(Boolean(selectedMech)));
+        label.textContent = selectedMech ? `🧩 ${selectedMech} ${isOpen ? "▴" : "▾"}` : `🧩 遊戲機制 ${isOpen ? "▴" : "▾"}`;
+        $("#mechList").querySelectorAll(".mech-chip").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.dataset.mech === selectedMech));
+        });
+      }
+
+      $("#mechToggle").addEventListener("click", () => {
+        const drawer = $("#mechDrawer");
+        drawer.hidden = !drawer.hidden;
+        $("#mechToggle").setAttribute("aria-expanded", String(!drawer.hidden));
+        syncMechUI();
+      });
+
+      $("#mechList").addEventListener("click", (e) => {
+        const btn = e.target.closest(".mech-chip");
+        if (!btn) return;
+        selectedMech = btn.dataset.mech;
+        syncMechUI();
+        renderWall();
+      });
+
+      /* ==================== 遊戲牆渲染 ==================== */
       const nv = (v) => (v == null ? -1 : v);
       const SORTERS = {
         my: (a, b) => nv(b.my) - nv(a.my) || nv(b.bgg) - nv(a.bgg),
@@ -2165,27 +2226,28 @@
       };
 
       function cardHtml(g) {
-        const metaParts = [];
-        if (pp(g)) metaParts.push(`<span>${esc(pp(g))}</span>`);
-        if (g.w != null) metaParts.push(`<span>${wl(g.w)} ${f1(g.w)}</span>`);
-        if (mode === "pick" && g.bgg != null) metaParts.push(`<span>BGG ${f1(g.bgg)}</span>`);
-        (g.m || []).slice(0, 2).forEach((m) => {
-          metaParts.push(`<span class="mech-tag" data-card-mech="${esc(m)}" title="點擊篩選「${esc(m)}」">${esc(m)}</span>`);
-        });
+        const pLabel = formatPlayers(g.p, g.playersRaw);
+        const metaItems = [
+          pLabel !== "—" ? pLabel : "",
+          g.w != null ? `${wl(g.w)} ${f1(g.w)}` : "",
+          mode === "pick" && g.bgg != null ? `BGG ${f1(g.bgg)}` : ""
+        ].filter(Boolean).map((x) => `<span>${esc(x)}</span>`);
 
-        const scoreVal = g.my ?? g.bgg;
+        const mechItems = (g.m || []).slice(0, 2).map((m) =>
+          `<span class="mech-tag" data-card-mech="${esc(m)}" title="點擊篩選「${esc(m)}」">${esc(m)}</span>`
+        );
+
         return `
           <button type="button" class="g" data-id="${esc(g.id)}">
             <div class="cov" style="background:${g.c}">
-              ${favs.has(g.id) && mode === "pick" ? '<span class="fav">年度最愛</span>' : ""}
-              ${scoreVal != null ? `<span class="score">${f1(scoreVal)}</span>` : ""}
+              ${g.my != null ? `<span class="score">${f1(g.my)}</span>` : ""}
               ${g.photos.length ? `<span class="photo-badge">📷 ${g.photos.length} 張實拍</span>` : ""}
               ${covHtml(g)}
             </div>
             <div class="gb">
               <h3>${esc(g.n)}</h3>
               ${g.s && mode === "pick" ? `<q>${esc(g.s)}</q>` : ""}
-              <div class="meta">${metaParts.join("")}</div>
+              <div class="meta">${metaItems.join("")}${mechItems.join("")}</div>
             </div>
           </button>
         `;
@@ -2199,99 +2261,70 @@
         renderWall();
       }
 
-      function syncMechUI() {
-        const btn = $("#mechToggle");
-        btn.classList.toggle("active", Boolean(selectedMech));
-        $("#mechBtnLabel").textContent = selectedMech ? `機制：${selectedMech}` : "遊戲機制";
-        document.querySelectorAll("#mechList .mech-chip").forEach((chip) => {
-          chip.setAttribute("aria-pressed", String(chip.dataset.mech === selectedMech));
-        });
-      }
-
       function renderWall() {
         const q = $("#s").value.trim().toLowerCase();
         const fp = $("#fp").value;
         const fw = $("#fw").value;
         const fy = $("#fy").value;
-        const sortKey = $("#so").value;
+        const so = $("#so").value;
 
-        const base = mode === "pick" ? G.filter((g) => g.y != null) : G.filter((g) => pl(g) > 0);
+        const base = mode === "pick"
+          ? G.filter((g) => g.y != null)
+          : G.filter((g) => PL[g.id] || g.y == null);
+
         const filtered = base.filter((g) => {
-          if (q) {
-            const hay = [g.n, g.en, ...(g.ty || []), ...(g.m || [])].join(" ").toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          if (fp && g.p) {
-            if (fp === "2" && !inP(g, 2)) return false;
-            if (fp === "3" && !(g.p[0] <= 4 && g.p[1] >= 3)) return false;
-            if (fp === "5" && g.p[1] < 5) return false;
-          }
-          if (fw) {
-            if (g.w == null) return false;
-            if (fw === "l" && g.w >= 2) return false;
-            if (fw === "m" && (g.w < 2 || g.w > 3)) return false;
-            if (fw === "h" && g.w <= 3) return false;
-          }
-          if (fy && !(g.ty || []).includes(fy)) return false;
-          if (selectedMech && !(g.m || []).includes(selectedMech)) return false;
-          return true;
-        }).sort(SORTERS[sortKey] || SORTERS.my);
+          const textOk = !q || `${g.n} ${g.en} ${g.s} ${(g.notes || []).join(" ")} ${(g.m || []).join(" ")} ${(g.ty || []).join(" ")}`.toLowerCase().includes(q);
+          const pOk = !fp || !g.p || (fp === "2" ? inP(g, 2) : fp === "3" ? g.p[0] <= 4 && g.p[1] >= 3 : g.p[1] >= 5);
+          const wFilterOk = !fw || (g.w != null && (fw === "l" ? g.w < 2 : fw === "m" ? g.w >= 2 && g.w <= 3 : g.w > 3));
+          const tyOk = !fy || (g.ty || []).includes(fy);
+          const mechOk = !selectedMech || (g.m || []).includes(selectedMech);
+          return textOk && pOk && wFilterOk && tyOk && mechOk;
+        }).sort(SORTERS[so] || SORTERS.my);
 
         if (!filtered.length) {
           $("#list").innerHTML = `
             <div class="state-box">
               <h3>找不到符合條件的桌遊</h3>
-              <p>試著放寬條件，或點擊「重設」查看全部清單。</p>
+              <p>放寬篩選條件，或點擊「重設」查看全部作品。</p>
             </div>
           `;
           return;
         }
 
-        const classics = mode === "pick" ? filtered.filter((g) => g.isClassic || g.y === 0) : [];
-        const regulars = mode === "pick" ? filtered.filter((g) => !g.isClassic && g.y !== 0) : filtered;
-
-        let html = "";
+        const head = (title, sub) => `<div class="yr"><h2>${title}</h2><span>${sub}</span></div>`;
 
         if (!byYear) {
-          if (regulars.length) {
-            html += `<div class="grid" style="margin-top:20px">${regulars.map(cardHtml).join("")}</div>`;
-          }
-        } else if (mode === "pick") {
-          html += pickYrs.map((y) => {
-            const arr = regulars.filter((g) => g.y === y);
-            if (!arr.length) return "";
-            return `
-              <div class="yr"><h2>${y}</h2><span>${arr.length} 款</span></div>
-              <div class="grid">${arr.map(cardHtml).join("")}</div>
-            `;
+          $("#list").innerHTML = `<div class="grid">${filtered.map(cardHtml).join("")}</div>`;
+          return;
+        }
+
+        if (mode === "pick") {
+          const regularHtml = pickYrs.filter((y) => y > 0).map((y) => {
+            const arr = filtered.filter((g) => g.y === y);
+            return arr.length ? head(String(y), `${arr.length} 款`) + `<div class="grid">${arr.map(cardHtml).join("")}</div>` : "";
           }).join("");
+
+          const classicArr = filtered.filter((g) => g.y === 0);
+          const classicHtml = classicArr.length
+            ? `<section class="classic-section">${head("🏆 經典桌遊", `${classicArr.length} 款必玩殿堂`)}<div class="grid">${classicArr.map(cardHtml).join("")}</div></section>`
+            : "";
+
+          $("#list").innerHTML = regularHtml + classicHtml;
         } else {
-          const playYrs = [...new Set(SS.map((s) => s.yl).filter((y) => /^\d{4}$/.test(y)))].sort(ysort);
-          html += playYrs.map((y) => {
-            const arr = regulars.filter((g) => PL[g.id]?.yc[y]);
-            if (!arr.length) return "";
-            const totalPlays = arr.reduce((sum, g) => sum + (PL[g.id]?.yc[y] || 0), 0);
-            return `
-              <div class="yr"><h2>${esc(y)}</h2><span>${arr.length} 款 · ${totalPlays} 場</span></div>
-              <div class="grid">${arr.map(cardHtml).join("")}</div>
-            `;
+          const playedHtml = playYrs.map((y) => {
+            const arr = filtered.filter((g) => PL[g.id]?.yc[y]);
+            return arr.length ? head(y, `${arr.length} 款`) + `<div class="grid">${arr.map(cardHtml).join("")}</div>` : "";
           }).join("");
-        }
 
-        // 經典桌遊固定呈現在年度推薦最下方金色殿堂
-        if (classics.length) {
-          html += `
-            <section class="classic-section" aria-label="經典桌遊殿堂">
-              <div class="yr"><h2>🏆 經典桌遊</h2><span>${classics.length} 款</span></div>
-              <div class="grid">${classics.map(cardHtml).join("")}</div>
-            </section>
-          `;
-        }
+          const undated = filtered.filter((g) => !PL[g.id] || !Object.keys(PL[g.id].yc).length);
+          const undatedHtml = undated.length
+            ? head("其他已遊玩", `${undated.length} 款`) + `<div class="grid">${undated.map(cardHtml).join("")}</div>`
+            : "";
 
-        $("#list").innerHTML = html;
+          $("#list").innerHTML = playedHtml + undatedHtml;
+        }
       }
 
-      // 工具列事件
       ["s", "fp", "fw", "fy", "so"].forEach((id) => $("#" + id).addEventListener("input", renderWall));
       $("#mPick").addEventListener("click", () => setMode("pick"));
       $("#mPlay").addEventListener("click", () => setMode("play"));
@@ -2308,26 +2341,9 @@
         renderWall();
       });
       $("#rs").addEventListener("click", () => {
-        ["s", "fp", "fw", "fy"].forEach((id) => ($("#" + id).value = ""));
+        ["s", "fp", "fw", "fy"].forEach((id) => { $("#" + id).value = ""; });
         $("#so").value = "my";
         selectedMech = "";
-        syncMechUI();
-        renderWall();
-      });
-
-      // 可收合機制抽屜切換
-      $("#mechToggle").addEventListener("click", () => {
-        const drawer = $("#mechDrawer");
-        const isOpen = !drawer.hidden;
-        drawer.hidden = isOpen;
-        $("#mechToggle").setAttribute("aria-expanded", String(!isOpen));
-        $("#mechArrow").textContent = isOpen ? "▾" : "▴";
-      });
-
-      $("#mechList").addEventListener("click", (e) => {
-        const chip = e.target.closest(".mech-chip");
-        if (!chip) return;
-        selectedMech = chip.dataset.mech || "";
         syncMechUI();
         renderWall();
       });
@@ -2339,90 +2355,87 @@
           return;
         }
         $("#years").hidden = false;
+        if (!reviewYrs.includes(ry)) ry = reviewYrs[0];
 
         $("#ychips").innerHTML = reviewYrs.map((y) =>
           `<button type="button" data-y="${esc(y)}" aria-pressed="${y === ry}">${esc(y)}</button>`
         ).join("");
 
         const yearSessions = SS.filter((s) => s.yl === ry);
-        const yearRecs = G.filter((g) => String(g.y) === ry).sort((a, b) => (b.my ?? 0) - (a.my ?? 0));
-        const favGame = yearRecs[0] || null;
-        const favHtml = favGame ? `
-          <button type="button" class="ypk" data-id="${esc(favGame.id)}">
-            <span class="mini" style="background:${favGame.c}">${covHtml(favGame)}</span>
-            <span><small>${esc(ry)} 年度最愛</small><b>${esc(favGame.n)}</b></span>
-            <em>${f1(favGame.my ?? favGame.bgg)}</em>
-          </button>
-        ` : "";
+        const yearPicks = G.filter((g) => g.y === Number(ry)).sort((a, b) => (b.my ?? 0) - (a.my ?? 0));
 
         if (yearSessions.length > 0) {
+          $("#ystats").classList.remove("compact-row");
           const uniqueIds = [...new Set(yearSessions.map((s) => s.g))];
-          const freshCount = uniqueIds.filter((id) => PL[id]?.first === ry).length;
           const mon = Array(12).fill(0);
           yearSessions.forEach((s) => {
             const p = parseWeekParts(s.d);
-            if (p && p.m >= 1 && p.m <= 12) mon[p.m - 1]++;
+            if (p && p.m >= 1 && p.m <= 12) mon[p.m - 1] += 1;
           });
-          const maxMon = Math.max(...mon);
-          const bestMon = maxMon > 0 ? `${mon.indexOf(maxMon) + 1} 月` : "—";
+          const maxM = Math.max(...mon);
+          const bestMonth = maxM > 0 ? `${mon.indexOf(maxM) + 1} 月` : "—";
 
           $("#ystats").innerHTML = `
             <div><b>${yearSessions.length}</b><span>場遊玩</span></div>
             <div><b>${uniqueIds.length}</b><span>款遊戲</span></div>
-            <div><b>${freshCount}</b><span>款第一次玩</span></div>
-            <div><b>${bestMon}</b><span>最常開桌</span></div>
-            ${favHtml}
+            <div><b>${bestMonth}</b><span>最常開桌</span></div>
           `;
 
-          $("#months").hidden = maxMon === 0;
-          $("#months").innerHTML = maxMon > 0 ? mon.map((v, i) => `
-            <button type="button" class="mo" data-m="${i + 1}" aria-pressed="${rm === i + 1}" ${v ? "" : "disabled"} aria-label="${i + 1} 月，${v} 場">
-              <i style="height:${(v / maxMon) * 100}%">${v || ""}</i>
-              <span>${i + 1}</span>
-            </button>
-          `).join("") : "";
+          if (maxM > 0) {
+            $("#months").hidden = false;
+            $("#months").innerHTML = mon.map((v, i) => `
+              <button type="button" class="mo" data-m="${i + 1}" aria-pressed="${rm === i + 1}" ${v ? "" : "disabled"} aria-label="${i + 1} 月，${v} 場">
+                <i style="height:${v ? Math.max(18, (v / maxM) * 100) : 4}%">${v || ""}</i>
+                <span>${i + 1}</span>
+              </button>
+            `).join("");
 
-          if (rm > 0) {
-            const ms = yearSessions
-              .filter((s) => parseWeekParts(s.d)?.m === rm)
-              .sort((a, b) => dateSortKey(a.d).localeCompare(dateSortKey(b.d)));
-            $("#mlist").innerHTML = `
-              <h3 class="bt">${esc(ry)} 年 ${rm} 月 · ${ms.length} 場</h3>
-              <div class="ml">
-                ${ms.map((s) => {
-                  const g = G.find((x) => x.id === s.g);
-                  if (!g) return "";
-                  return `
-                    <button type="button" data-id="${esc(g.id)}">
-                      <span class="mini" style="background:${g.c}">${covHtml(g)}</span>
-                      <span><b>${esc(g.n)}</b><small>${esc(fmtWeekOnly(s.d))}</small></span>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            `;
+            if (rm > 0) {
+              const ms = yearSessions
+                .filter((s) => {
+                  const p = parseWeekParts(s.d);
+                  return p && p.m === rm;
+                })
+                .sort((a, b) => dateSortKey(a.d).localeCompare(dateSortKey(b.d)));
+              $("#mlist").innerHTML = `
+                <h3 class="bt">${esc(ry)} 年 ${rm} 月 · ${ms.length} 場</h3>
+                <div class="ml">
+                  ${ms.map((s) => {
+                    const g = G.find((x) => x.id === s.g);
+                    if (!g) return "";
+                    return `
+                      <button type="button" data-id="${esc(g.id)}">
+                        <span class="mini" style="background:${g.c}">${covHtml(g)}</span>
+                        <span><b>${esc(g.n)}</b><small>${esc(fmtWeekMonthOnly(s.d))}</small></span>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              `;
+            } else {
+              $("#mlist").innerHTML = `<p class="hint">點擊月份長條，查看該月份的開桌紀錄。</p>`;
+            }
           } else {
-            $("#mlist").innerHTML = maxMon > 0 ? `<p class="hint">點擊上方月份長條，查看當月玩了哪些桌遊。</p>` : "";
+            $("#months").hidden = true;
+            $("#mlist").innerHTML = "";
           }
         } else {
-          // 尚無該年度逐場日期紀錄，呈現年度推薦統計與清單
-          const scored = yearRecs.filter((g) => g.my != null);
-          const avg = scored.length ? (scored.reduce((a, g) => a + g.my, 0) / scored.length).toFixed(1) : "—";
+          $("#ystats").classList.add("compact-row");
+          const scored = yearPicks.filter((g) => g.my != null);
+          const avg = scored.length ? (scored.reduce((acc, g) => acc + g.my, 0) / scored.length).toFixed(1) : "—";
 
           $("#ystats").innerHTML = `
-            <div><b>${yearRecs.length}</b><span>款年度推薦</span></div>
+            <div><b>${yearPicks.length}</b><span>款年度推薦</span></div>
             <div><b>${avg}</b><span>推薦平均分</span></div>
-            ${favHtml}
           `;
           $("#months").hidden = true;
-          $("#months").innerHTML = "";
-          $("#mlist").innerHTML = yearRecs.length ? `
-            <h3 class="bt">${esc(ry)} 年度推薦清單</h3>
+          $("#mlist").innerHTML = yearPicks.length ? `
+            <h3 class="bt">${esc(ry)} 年度推薦精選</h3>
             <div class="ml">
-              ${yearRecs.map((g) => `
+              ${yearPicks.map((g) => `
                 <button type="button" data-id="${esc(g.id)}">
                   <span class="mini" style="background:${g.c}">${covHtml(g)}</span>
-                  <span><b>${esc(g.n)}</b><small>${g.my != null ? `評分 ${f1(g.my)}` : (g.ty || []).join("、")}</small></span>
+                  <span><b>${esc(g.n)}</b><small>${g.my != null ? `評分 ${f1(g.my)}` : "年度推薦"}</small></span>
                 </button>
               `).join("")}
             </div>
@@ -2446,7 +2459,7 @@
         renderReview();
       });
 
-      /* ==================== 遊戲詳情視窗與分享 ==================== */
+      /* ==================== 遊戲詳情視窗 ==================== */
       const dlg = $("#dlg");
 
       function openGame(id) {
@@ -2454,36 +2467,64 @@
         if (!g) return;
 
         const playInfo = PL[g.id];
-        const bggUrl = `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${encodeURIComponent(g.en || g.n)}`;
-        const yearLabel = g.isClassic || g.y === 0 ? "🏆 經典桌遊" : (g.y ? `${g.y} 年度推薦` : "");
-        const subMeta = [g.en, yearLabel, (g.ty || []).join("、")].filter(Boolean).map(esc).join(" · ");
+        const bggUrl = /^https?:\/\//i.test(g.bggUrl)
+          ? g.bggUrl
+          : `https://boardgamegeek.com/geeksearch.php?action=search&objecttype=boardgame&q=${encodeURIComponent(g.en || g.n)}`;
+        const subtitleParts = [
+          g.en,
+          g.y === 0 ? "🏆 經典桌遊" : g.y ? `${g.y} 年度推薦` : "",
+          (g.ty || []).join("、")
+        ].filter(Boolean);
 
-        // 整理燈箱照片陣列（封面照 + 實拍照片）
-        const gallery = [];
-        if (g.cover) gallery.push({ url: g.cover, caption: `${g.n} · 遊戲封面照` });
-        g.photos.forEach((u, idx) => gallery.push({ url: u, caption: `${g.n} · 遊玩實拍 #${idx + 1}` }));
+        // 整理燈箱照片清單（封面照 + 所有實拍照片）
+        const galleryItems = [];
+        if (g.cover) galleryItems.push({ url: g.cover, caption: "封面照" });
+        g.photos.forEach((u, idx) => galleryItems.push({ url: u, caption: `遊玩實拍 #${idx + 1}` }));
+
+        const bggWeightSub = g.w != null ? `BGG 難度 · ${wl(g.w)}` : "BGG 難度";
 
         dlg.innerHTML = `
           <div class="dh ${g.cover ? "has-cover" : ""}" style="background:${g.c}" ${g.cover ? 'data-lb-idx="0"' : ""}>
             ${g.cover ? `<img class="dc" src="${esc(g.cover)}" alt="" />` : ""}
             <button type="button" class="x" aria-label="關閉">×</button>
             <h3>${esc(g.n)}</h3>
-            <p>${subMeta}</p>
+            <p>${subtitleParts.map(esc).join(" · ")}</p>
           </div>
           <div class="db">
-            <div class="nums">
-              <div><b>${f1(g.my)}</b><span>我的評分</span></div>
-              <div><b>${f1(g.bgg)}</b><span>BGG 評分</span></div>
-              <div><b>${f1(g.w)}</b><span>${g.w != null ? wl(g.w) : "重度"}</span></div>
-              <div><b>${g.p ? esc(pp(g)) : "—"}</b><span>人數</span></div>
-            </div>
-            ${g.s ? `<h4>我的心得</h4><p class="review-text">${esc(g.s)}</p>` : ""}
-            ${g.m.length ? `
-              <h4>遊戲機制</h4>
-              <div class="dlg-mechs">
-                ${g.m.map((m) => `<button type="button" data-dlg-mech="${esc(m)}">${esc(m)}</button>`).join("")}
+            <!-- 第一排：我的評分、上手難度 -->
+            <div class="stats-row-1">
+              <div>
+                <b>${f1(g.my)}</b>
+                <span>我的評分</span>
               </div>
+              <div>
+                <b>${esc(formatLearnDifficulty(g.learnDifficulty))}</b>
+                <span>上手難度</span>
+              </div>
+            </div>
+
+            <!-- 第二排：BGG 評分、BGG 難度、遊玩人數 -->
+            <div class="stats-row-2">
+              <div>
+                <b>${f1(g.bgg)}</b>
+                <span>BGG 評分</span>
+              </div>
+              <div>
+                <b>${f1(g.w)}</b>
+                <span>${esc(bggWeightSub)}</span>
+              </div>
+              <div>
+                <b>${esc(formatPlayers(g.p, g.playersRaw))}</b>
+                <span>遊玩人數</span>
+              </div>
+            </div>
+
+            ${g.s || g.notes.length ? `
+              <h4>我的心得</h4>
+              ${g.s ? `<p class="review-text">${esc(g.s)}</p>` : ""}
+              ${g.notes.map((n) => `<p class="note-quote">${esc(n)}</p>`).join("")}
             ` : ""}
+
             ${playInfo && playInfo.ds.length ? `
               <h4>遊玩紀錄${playInfo.last ? ` · 最近一次 ${esc(fmtWeekFull(playInfo.last))}` : ""}</h4>
               <div class="dates">
@@ -2491,48 +2532,57 @@
                 ${playInfo.ds.length > 16 ? `<span>還有 ${playInfo.ds.length - 16} 場</span>` : ""}
               </div>
             ` : ""}
+
+            ${g.m.length ? `
+              <h4>遊戲機制（點擊快速篩選）</h4>
+              <div class="dlg-mechs">
+                ${g.m.map((m) => `<button type="button" data-dlg-mech="${esc(m)}">${esc(m)}</button>`).join("")}
+              </div>
+            ` : ""}
+
             ${g.photos.length ? `
-              <h4>實拍遊玩照片（點擊放大）</h4>
-              <div class="photo-grid">
+              <h4>遊玩實拍照片（${g.photos.length} 張）</h4>
+              <div class="gallery">
                 ${g.photos.map((u, idx) => {
-                  const lbIdx = g.cover ? idx + 1 : idx;
-                  return `<button type="button" class="photo-thumb" data-lb-idx="${lbIdx}"><img src="${esc(u)}" alt="遊玩實拍 ${idx + 1}" loading="lazy" /></button>`;
+                  const lbIndex = g.cover ? idx + 1 : idx;
+                  return `<button type="button" data-lb-idx="${lbIndex}" aria-label="放大檢視第 ${idx + 1} 張實拍照片"><img src="${esc(u)}" alt="" loading="lazy" /></button>`;
                 }).join("")}
               </div>
             ` : ""}
-            <div class="links">
+
+            <div class="dlg-links">
               <a class="btn-primary" href="${esc(bggUrl)}" target="_blank" rel="noopener">在 BGG 查看</a>
               <button type="button" class="btn-secondary" id="copyShareBtn">複製分享連結</button>
             </div>
           </div>
         `;
 
-        dlg._gallery = gallery;
-        dlg._gameId = g.id;
+        dlg._galleryItems = galleryItems;
+
+        const copyBtn = dlg.querySelector("#copyShareBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const shareUrl = `${location.origin}${location.pathname}#${encodeURIComponent(g.id)}`;
+            copyTextToClipboard(shareUrl);
+            showToast("已複製連結！");
+          });
+        }
 
         if (!dlg.open) dlg.showModal();
         safeReplaceHash(g.id);
       }
 
-      function copyShareLink(gameId, btnEl) {
-        const base = (location.protocol === "http:" || location.protocol === "https:")
-          ? `${location.origin}${location.pathname}#${gameId}`
-          : `#${gameId}`;
-        const textarea = document.createElement("textarea");
-        textarea.value = base;
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
+      function copyTextToClipboard(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
         try {
           document.execCommand("copy");
-          btnEl.textContent = "✓ 已複製連結";
-          setTimeout(() => { btnEl.textContent = "複製分享連結"; }, 2000);
-        } catch (err) {
-          btnEl.textContent = "複製失敗";
-        } finally {
-          textarea.remove();
-        }
+        } catch (e) {}
+        document.body.removeChild(ta);
       }
 
       dlg.addEventListener("click", (e) => {
@@ -2540,91 +2590,90 @@
           dlg.close();
           return;
         }
-        const shareBtn = e.target.closest("#copyShareBtn");
-        if (shareBtn) {
-          copyShareLink(dlg._gameId, shareBtn);
-          return;
-        }
         const mechBtn = e.target.closest("[data-dlg-mech]");
         if (mechBtn) {
           selectedMech = mechBtn.dataset.dlgMech;
           syncMechUI();
-          renderWall();
           dlg.close();
+          renderWall();
           $("#wall").scrollIntoView({ behavior: "smooth" });
           return;
         }
         const lbTrigger = e.target.closest("[data-lb-idx]");
-        if (lbTrigger && dlg._gallery?.length) {
-          openLightbox(dlg._gallery, Number(lbTrigger.dataset.lbIdx));
+        if (lbTrigger && dlg._galleryItems && dlg._galleryItems.length) {
+          openLightbox(dlg._galleryItems, Number(lbTrigger.dataset.lbIdx));
         }
       });
 
       dlg.addEventListener("close", () => {
-        if (G.some((g) => `#${g.id}` === location.hash)) {
+        if (G.some((g) => "#" + g.id === location.hash)) {
           safeReplaceHash("");
         }
       });
 
-      /* ==================== 全螢幕照片燈箱 ==================== */
-      const lb = $("#lightbox");
+      /* ==================== 獨立頂層照片燈箱 (<dialog id="lightbox">) ==================== */
+      const lbDlg = $("#lightbox");
+      const lbStage = $("#lbStage");
       const lbImg = $("#lbImg");
-      const lbCaption = $("#lbCaption");
-      const lbPrev = $("#lbPrev");
-      const lbNext = $("#lbNext");
+      const lbCap = $("#lbCaption");
 
-      function openLightbox(images, index) {
-        lbImages = images;
-        lbIndex = Math.max(0, Math.min(index, images.length - 1));
+      function openLightbox(items, startIdx) {
+        lbItems = items;
+        lbIdx = Math.max(0, Math.min(startIdx, items.length - 1));
         updateLightbox();
-        lb.hidden = false;
+        if (!lbDlg.open) lbDlg.showModal();
       }
 
       function updateLightbox() {
-        const item = lbImages[lbIndex];
+        const item = lbItems[lbIdx];
         if (!item) return;
         lbImg.src = item.url;
-        lbImg.alt = item.caption;
-        lbCaption.textContent = `${item.caption}（${lbIndex + 1} / ${lbImages.length}）`;
-        const multi = lbImages.length > 1;
-        lbPrev.hidden = !multi;
-        lbNext.hidden = !multi;
-      }
-
-      function closeLightbox() {
-        lb.hidden = true;
-        lbImg.src = "";
+        lbCap.textContent = `${item.caption}（${lbIdx + 1} / ${lbItems.length}）`;
+        const showNav = lbItems.length > 1;
+        $("#lbPrev").hidden = !showNav;
+        $("#lbNext").hidden = !showNav;
       }
 
       function stepLightbox(delta) {
-        if (lbImages.length <= 1) return;
-        lbIndex = (lbIndex + delta + lbImages.length) % lbImages.length;
+        if (lbItems.length <= 1) return;
+        lbIdx = (lbIdx + delta + lbItems.length) % lbItems.length;
         updateLightbox();
       }
 
+      function closeLightbox() {
+        if (lbDlg.open) lbDlg.close();
+        lbImg.src = "";
+      }
+
       $("#lbClose").addEventListener("click", closeLightbox);
-      lbPrev.addEventListener("click", () => stepLightbox(-1));
-      lbNext.addEventListener("click", () => stepLightbox(1));
-      lb.addEventListener("click", (e) => {
-        if (e.target === lb) closeLightbox();
+      $("#lbPrev").addEventListener("click", () => stepLightbox(-1));
+      $("#lbNext").addEventListener("click", () => stepLightbox(1));
+
+      lbDlg.addEventListener("click", (e) => {
+        if (e.target === lbDlg || e.target === lbStage) {
+          closeLightbox();
+        }
       });
 
-      lb.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].clientX;
-      }, { passive: true });
-      lb.addEventListener("touchend", (e) => {
-        const diff = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? -1 : 1);
-      }, { passive: true });
-
-      document.addEventListener("keydown", (e) => {
-        if (lb.hidden) return;
-        if (e.key === "Escape") closeLightbox();
-        else if (e.key === "ArrowLeft") stepLightbox(-1);
-        else if (e.key === "ArrowRight") stepLightbox(1);
+      lbDlg.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepLightbox(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepLightbox(1);
+        }
       });
 
-      /* ==================== 全域點擊與 Hash 路由 ==================== */
+      lbStage.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lbStage.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) > 45) stepLightbox(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      /* ==================== 全域點擊與 Hash 監聽 ==================== */
       document.addEventListener("click", (e) => {
         const cardMech = e.target.closest("[data-card-mech]");
         if (cardMech) {
